@@ -1,5 +1,7 @@
 package net.mtrop.doom.bsp;
 
+import java.nio.charset.StandardCharsets;
+
 /**
  * Enumeration of BSP format types.
  * @author Matthew Tropiano
@@ -8,9 +10,25 @@ package net.mtrop.doom.bsp;
 public enum BSPFormat 
 {
 	/** Regular Doom format. */
-	DOOM,
+	DOOM
+	{
+		@Override
+		public byte[] getMagicNumberBytes() 
+		{
+			return new byte[0];
+		}
+	},
+	
 	/** DeepBSPv4 format. */
-	DEEP, 
+	DEEP
+	{
+		@Override
+		public byte[] getMagicNumberBytes()
+		{
+			return "xNd4\0\0\0\0".getBytes(StandardCharsets.US_ASCII);
+		}
+	},
+	
 	/** XNOD format. */
 	XNOD,
 	/** XGLN format. */
@@ -28,4 +46,21 @@ public enum BSPFormat
 	/** ZGL3 format. */
 	ZGL3,
 	;
+	
+	/**
+	 * @return this type as a magic number byte sequence.
+	 */
+	public byte[] getMagicNumberBytes()
+	{
+		return name().getBytes(StandardCharsets.US_ASCII);
+	}
+	
+	/**
+	 * @return this type as a magic number integer.
+	 */
+	public int getMagicNumber()
+	{
+		byte[] b = getMagicNumberBytes();
+		return (b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3];
+	}
 }

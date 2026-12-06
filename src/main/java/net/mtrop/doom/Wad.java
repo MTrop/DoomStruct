@@ -320,7 +320,7 @@ public interface Wad extends Iterable<WadEntry>
 	{
 		int out = -1;
 		int s = getEntryCount();
-		for (int i = 0; i < s; i++)
+		for (int i = s - 1; i >= 0; i--)
 			if (getEntry(i).getName().equalsIgnoreCase(entryName))
 				out = i;
 		return out;

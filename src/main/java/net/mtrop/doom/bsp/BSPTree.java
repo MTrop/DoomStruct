@@ -29,9 +29,9 @@ public class BSPTree
 	
 	public BSPTree()
 	{
-		segments = new ArrayList<BSPSegment>(1024);
-		subsectors = new ArrayList<BSPSubsector>(1024);
-		nodes = new ArrayList<BSPNode>(512);
+		segments = new ArrayList<>(1024);
+		subsectors = new ArrayList<>(1024);
+		nodes = new ArrayList<>(512);
 	}
 
 	/**
