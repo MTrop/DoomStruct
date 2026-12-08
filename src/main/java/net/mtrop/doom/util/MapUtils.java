@@ -531,12 +531,15 @@ public final class MapUtils
 				out.textmap = entry;
 		}
 		
-		if (out.segs == null)
-			throw new MapException("XNOD BSP Tree information is incomplete. Missing SEGS.");
-		if (out.ssectors == null)
-			throw new MapException("XNOD BSP Tree information is incomplete. Missing SSECTORS.");
-		if (out.nodes == null && out.znodes == null)
-			throw new MapException("XNOD BSP Tree information is incomplete. Missing NODES/ZNODES.");
+		if (out.znodes == null)
+		{
+			if (out.segs == null)
+				throw new MapException("XNOD BSP Tree information is incomplete. Missing SEGS.");
+			if (out.ssectors == null)
+				throw new MapException("XNOD BSP Tree information is incomplete. Missing SSECTORS.");
+			if (out.nodes == null)
+				throw new MapException("XNOD BSP Tree information is incomplete. Missing NODES/ZNODES.");
+		}
 	
 		// Grab vertex info.
 		if (out.vertexes != null)
@@ -1132,7 +1135,7 @@ public final class MapUtils
 			{
 				if (e.getSize() > 0)
 				{
-					return BSPFormat.DOOM;
+					out = BSPFormat.DOOM;
 				}
 			}
 			else if (name.equals(LUMP_ZNODES))
