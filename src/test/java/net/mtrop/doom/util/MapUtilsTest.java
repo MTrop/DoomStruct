@@ -14,6 +14,7 @@ import java.io.File;
 
 import org.junit.jupiter.api.Test;
 
+import net.mtrop.doom.bsp.BSPFormat;
 import net.mtrop.doom.exception.MapException;
 import net.mtrop.doom.map.MapFormat;
 
@@ -36,6 +37,14 @@ public final class MapUtilsTest
 	}
 
 	@Test
+	public void doMapFormatDoomTest2() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM, (wad) -> 
+			MapUtils.getMapFormat(wad, "MAP07")
+		), MapFormat.DOOM);
+	}
+
+	@Test
 	public void doMapFormatHexenTest() throws Exception
 	{
 		 assertEquals(WadUtils.openWadAndGet(TEST_HEXEN, (wad) -> 
@@ -44,10 +53,26 @@ public final class MapUtilsTest
 	}
 	
 	@Test
+	public void doMapFormatHexenTest2() throws Exception
+	{
+		 assertEquals(WadUtils.openWadAndGet(TEST_HEXEN, (wad) -> 
+			MapUtils.getMapFormat(wad, "MAP01")
+		), MapFormat.HEXEN);
+	}
+	
+	@Test
 	public void doMapFormatUDMFTest() throws Exception
 	{
 		 assertEquals(WadUtils.openWadAndGet(TEST_UDMF, (wad) -> 
 			MapUtils.getMapFormat(wad, 0)
+		), MapFormat.UDMF);
+	}
+	
+	@Test
+	public void doMapFormatUDMFTest2() throws Exception
+	{
+		 assertEquals(WadUtils.openWadAndGet(TEST_UDMF, (wad) -> 
+			MapUtils.getMapFormat(wad, "DM01")
 		), MapFormat.UDMF);
 	}
 	
@@ -100,6 +125,22 @@ public final class MapUtilsTest
 	}
 
 	@Test
+	public void doDoomBSPTypeTest() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM, (wad) ->
+			 MapUtils.getBSPFormat(wad, 0)
+		), BSPFormat.DOOM);
+	}
+
+	@Test
+	public void doDoomBSPTypeTest2() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM, (wad) ->
+			 MapUtils.getBSPFormat(wad, "MAP07")
+		), BSPFormat.DOOM);
+	}
+
+	@Test
 	public void doDoomBSPTest() throws Exception
 	{
 		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM, (wad) -> {
@@ -110,6 +151,35 @@ public final class MapUtilsTest
 				return null;
 			}
 		 }));
+	}
+
+	@Test
+	public void doDoomBSPTest2() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM, (wad) -> {
+			try {
+				return MapUtils.createBSPTree(wad, "MAP07");
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doDoomXNODBSPTypeTest() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM_XNOD, (wad) ->
+			 MapUtils.getBSPFormat(wad, 0)
+		), BSPFormat.XNOD);
+	}
+
+	@Test
+	public void doDoomXNODBSPTypeTest2() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM_XNOD, (wad) ->
+			 MapUtils.getBSPFormat(wad, "MAP07")
+		), BSPFormat.XNOD);
 	}
 
 	@Test
@@ -126,11 +196,95 @@ public final class MapUtilsTest
 	}
 
 	@Test
+	public void doDoomXNODBSPTest2() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM_XNOD, (wad) -> {
+			try {
+				return MapUtils.createXNODBSPTree(wad, "MAP07");
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doDoomZNODBSPTypeTest() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM_ZNOD, (wad) ->
+			 MapUtils.getBSPFormat(wad, 0)
+		), BSPFormat.ZNOD);
+	}
+
+	@Test
+	public void doDoomZNODBSPTypeTest2() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM_ZNOD, (wad) ->
+			 MapUtils.getBSPFormat(wad, "MAP07")
+		), BSPFormat.ZNOD);
+	}
+
+	@Test
 	public void doDoomZNODBSPTest() throws Exception
 	{
 		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM_ZNOD, (wad) -> {
 			try {
 				return MapUtils.createXNODBSPTree(wad, 0);
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doDoomZNODBSPTest2() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM_ZNOD, (wad) -> {
+			try {
+				return MapUtils.createXNODBSPTree(wad, "MAP07");
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doDoomZGLNBSPTypeTest() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM_ZGLN, (wad) ->
+			 MapUtils.getBSPFormat(wad, 0)
+		), BSPFormat.ZGLN);
+	}
+
+	@Test
+	public void doDoomZGLNBSPTypeTest2() throws Exception
+	{
+		assertEquals(WadUtils.openWadAndGet(TEST_DOOM_ZGLN, (wad) ->
+			 MapUtils.getBSPFormat(wad, "MAP07")
+		), BSPFormat.ZGLN);
+	}
+
+	@Test
+	public void doDoomZGLNBSPTest() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM_ZGLN, (wad) -> {
+			try {
+				return MapUtils.createXGLNBSPTree(wad, 0);
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doDoomZGLNBSPTest2() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM_ZGLN, (wad) -> {
+			try {
+				return MapUtils.createXGLNBSPTree(wad, "MAP07");
 			} catch (MapException e) {
 				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
 				return null;
