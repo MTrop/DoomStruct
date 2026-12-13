@@ -7,6 +7,7 @@ Changed in [NOW]
 ----------------
 
 - `Added` BinaryObject.getByteLength() for per-object method consistency across BinaryObjects.
+- `Added` BinaryObject methods for auto-counting created objects (and scanning).
 - `Added` Several BSP Tree and node types.
 - `Added` `BSPUtils` utility class for creating BSP trees and detecting formats.
 - `Changed` Better implementation of `Wad.lastIndexOf()`.
