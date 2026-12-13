@@ -39,9 +39,20 @@ public interface BinaryObject
 	 */
 	default int getByteLength()
 	{
-		Class<? extends BinaryObject> clazz = getClass();
+		return getByteLengthFromClass(getClass());
+	}
+	
+	/**
+	 * Gets the consistent byte length of this object, if each instance of this object has the same byte length.
+	 * @param boClass the class for a BinaryObject.
+	 * @param <BO> the BinaryObject subtype.
+	 * @return the length of this object in bytes, or -1 if this object's length is variable.
+	 * @since [NOW]
+	 */
+	static <BO extends BinaryObject> int getByteLengthFromClass(Class<BO> boClass)
+	{
 		try {
-			Field staticLengthField = clazz.getField("LENGTH");
+			Field staticLengthField = boClass.getField("LENGTH");
 			return (int)Reflect.getFieldValue(null, staticLengthField);
 		} catch (NoSuchFieldException | SecurityException e) {
 			return -1;
@@ -152,19 +163,6 @@ public interface BinaryObject
 	}
 
 	/**
-	 * Creates a single object of a specific class from a serialized byte array.
-	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
-	 * @param boClass the class to create.
-	 * @param b the array of bytes.
-	 * @return a single instance of the created object.
-	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
-	 */
-	static <BO extends BinaryObject> BO create(Class<BO> boClass, byte[] b) throws IOException
-	{
-		return read(boClass, new ByteArrayInputStream(b));
-	}
-
-	/**
 	 * Creates a single object of a specific class from from an {@link InputStream}.
 	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
 	 * @param boClass the class to create.
@@ -177,6 +175,32 @@ public interface BinaryObject
 		BO out = (BO)Reflect.create(boClass);
 		out.readBytes(in);
 		return out;
+	}
+
+	/**
+	 * Creates an amount of objects of a specific class from an {@link InputStream}.
+	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
+	 * @param boClass the class to create.
+	 * @param in the input stream.
+	 * @param count the (maximum) amount of objects to read. 
+	 * @return an array of length <code>count</code> of the created objects.
+	 * @throws IllegalArgumentException if count is less than 0.
+	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 */
+	@SuppressWarnings("unchecked")
+	static <BO extends BinaryObject> BO[] read(Class<BO> boClass, InputStream in, int count) throws IOException
+	{
+		if (count < 0)
+			throw new IllegalArgumentException("count is less than 0: " + count);
+		BO[] out = (BO[])Array.newInstance(boClass, count);
+		int i = 0;
+		while (count-- > 0)
+		{
+			out[i] = Reflect.create(boClass);
+			out[i].readBytes(in);
+			i++;
+		}
+		return (BO[])out;
 	}
 
 	/**
@@ -199,43 +223,6 @@ public interface BinaryObject
 	}
 
 	/**
-	 * Creates an amount of objects of a specific class from a serialized byte array.
-	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
-	 * @param boClass the class to create.
-	 * @param b the array of bytes.
-	 * @param count the (maximum) amount of objects to read. 
-	 * @return an array of length <code>count</code> of the created objects.
-	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
-	 */
-	static <BO extends BinaryObject> BO[] create(Class<BO> boClass, byte[] b, int count) throws IOException
-	{
-		return read(boClass, new ByteArrayInputStream(b), count);
-	}
-
-	/**
-	 * Creates an amount of objects of a specific class from an {@link InputStream}.
-	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
-	 * @param boClass the class to create.
-	 * @param in the input stream.
-	 * @param count the (maximum) amount of objects to read. 
-	 * @return an array of length <code>count</code> of the created objects.
-	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
-	 */
-	@SuppressWarnings("unchecked")
-	static <BO extends BinaryObject> BO[] read(Class<BO> boClass, InputStream in, int count) throws IOException
-	{
-		BO[] out = (BO[])Array.newInstance(boClass, count);
-		int i = 0;
-		while (count-- > 0)
-		{
-			out[i] = Reflect.create(boClass);
-			out[i].readBytes(in);
-			i++;
-		}
-		return (BO[])out;
-	}
-
-	/**
 	 * Creates an amount of objects of a specific class from a {@link File}.
 	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
 	 * @param boClass the class to create.
@@ -243,6 +230,7 @@ public interface BinaryObject
 	 * @param count the (maximum) amount of objects to read. 
 	 * @return an array of length <code>count</code> of the created objects.
 	 * @throws FileNotFoundException if the file could not be found.
+	 * @throws IllegalArgumentException if count is less than 0.
 	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
 	 * @throws SecurityException if the file could not be opened due to OS permissions.
 	 * @since 2.13.0
@@ -253,6 +241,69 @@ public interface BinaryObject
 		{
 			return read(boClass, fis, count);
 		}
+	}
+
+	/**
+	 * Creates a single object of a specific class from a serialized byte array.
+	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
+	 * @param boClass the class to create.
+	 * @param b the array of bytes.
+	 * @return a single instance of the created object.
+	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 */
+	static <BO extends BinaryObject> BO create(Class<BO> boClass, byte[] b) throws IOException
+	{
+		return read(boClass, new ByteArrayInputStream(b));
+	}
+
+	/**
+	 * Creates an amount of objects of a specific class from a serialized byte array.
+	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
+	 * @param boClass the class to create.
+	 * @param b the array of bytes.
+	 * @param count the (maximum) amount of objects to read. 
+	 * @return an array of length <code>count</code> of the created objects.
+	 * @throws IllegalArgumentException if count is less than 0.
+	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 */
+	static <BO extends BinaryObject> BO[] create(Class<BO> boClass, byte[] b, int count) throws IOException
+	{
+		return read(boClass, new ByteArrayInputStream(b), count);
+	}
+
+	/**
+	 * Creates an array of objects of a specific class from a serialized byte array.
+	 * This will use the object's consistent byte length to derive the count (<code> b.length / getByteLengthFromClass(boClass)</code>).
+	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
+	 * @param boClass the class to create.
+	 * @param b the array of bytes.
+	 * @return an array of length <code>count</code> of the created objects.
+	 * @throws IllegalArgumentException if derived count is less than 0.
+	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 * @see #getByteLength()
+	 * @since [NOW]
+	 */
+	static <BO extends BinaryObject> BO[] createAll(Class<BO> boClass, byte[] b) throws IOException
+	{
+		return read(boClass, new ByteArrayInputStream(b), b.length / getByteLengthFromClass(boClass));
+	}
+
+	/**
+	 * Creates a deserializing scanner iterator that returns independent instances of objects.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p><b>NOTE:</b> The InputStream is closed after the last object is read.
+	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
+	 * @param boClass the class to create.
+	 * @param in the input stream.
+	 * @return a Scanner object for reading the objects.
+	 * @throws IllegalArgumentException if derived length is less than 0.
+	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 * @see #getByteLength()
+	 * @since [NOW]
+	 */
+	static <BO extends BinaryObject> Scanner<BO> scanner(Class<BO> boClass, InputStream in) throws IOException
+	{
+		return new Scanner<>(boClass, in, getByteLengthFromClass(boClass));
 	}
 
 	/**
@@ -267,7 +318,30 @@ public interface BinaryObject
 	 */
 	static <BO extends BinaryObject> Scanner<BO> scanner(Class<BO> boClass, InputStream in, int length) throws IOException
 	{
+		if (length <= 0)
+			throw new IllegalArgumentException("length is less than or equal to 0: " + length);
 		return new Scanner<>(boClass, in, length);
+	}
+
+	/**
+	 * Creates a deserializing scanner iterator that returns the same object instance with its contents changed.
+	 * This is useful for when you would want to quickly scan through a set of serialized objects while
+	 * ensuring low memory use. Do NOT store the references returned by <code>next()</code> anywhere as the contents
+	 * of that reference will be changed by the next call to <code>next()</code>.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p><b>NOTE:</b> The InputStream is closed after the last object is read.
+	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
+	 * @param boClass the class to create.
+	 * @param in the input stream.
+	 * @return an InlineScanner object for reading the objects.
+	 * @throws IllegalArgumentException if derived length is less than 0.
+	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 * @see #getByteLength()
+	 * @since [NOW]
+	 */
+	static <BO extends BinaryObject> InlineScanner<BO> inlineScanner(Class<BO> boClass, InputStream in) throws IOException
+	{
+		return new InlineScanner<>(boClass, in, getByteLengthFromClass(boClass));
 	}
 
 	/**
@@ -285,6 +359,8 @@ public interface BinaryObject
 	 */
 	static <BO extends BinaryObject> InlineScanner<BO> inlineScanner(Class<BO> boClass, InputStream in, int length) throws IOException
 	{
+		if (length <= 0)
+			throw new IllegalArgumentException("length is less than or equal to 0: " + length);
 		return new InlineScanner<>(boClass, in, length);
 	}
 
