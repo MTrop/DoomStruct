@@ -8,7 +8,7 @@ Changed in [NOW]
 
 - `Added` BinaryObject.getByteLength() for per-object method consistency across BinaryObjects.
 - `Added` Several BSP Tree and node types.
-- `Added` `MapUtils` method for creating BSP trees and detecting formats.
+- `Added` `BSPUtils` utility class for creating BSP trees and detecting formats.
 - `Changed` Better implementation of `Wad.lastIndexOf()`.
 
 
