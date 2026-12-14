@@ -28,7 +28,7 @@ import net.mtrop.doom.util.TextUtils;
  */
 public class EndDoom implements BinaryObject
 {
-	/** A single colormap's length in bytes. */
+	/** A single Endoom's length in bytes. */
 	public static final int LENGTH = 2 * 80 * 25;
 
 	public static final byte

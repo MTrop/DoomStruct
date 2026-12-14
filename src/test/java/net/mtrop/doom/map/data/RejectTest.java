@@ -16,7 +16,7 @@ public final class RejectTest
 	public static void main(String[] args) throws IOException
 	{
 		WadFile wad = new WadFile(args[0]);
-		DoomSector[] sectors = wad.getDataAs("SECTORS", DoomSector.class, DoomSector.LENGTH);
+		DoomSector[] sectors = wad.getDataAsArray("SECTORS", DoomSector.class);
 		Reject reject = new Reject(sectors.length);
 		reject.fromBytes(wad.getData("REJECT"));
 		

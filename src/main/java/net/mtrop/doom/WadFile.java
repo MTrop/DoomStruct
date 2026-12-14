@@ -760,6 +760,25 @@ public class WadFile implements Wad, AutoCloseable
 		}
 
 		/**
+		 * Adds data to this Wad, using <code>entryName</code> as the name of the new entry.
+		 * The BinaryObjects provided have all of their converted data concatenated together as one blob of contiguous data.
+		 * The overhead for multiple additions may be expensive I/O-wise depending on the Wad implementation.
+		 * 
+		 * @param entryName the name of the entry to add this as.
+		 * @param data the BinaryObjects to add as this wad's data (converted via {@link BinaryObject#toBytes()}).
+		 * @param <BO> a BinaryObject type.
+		 * @return a WadEntry that describes the added data.
+		 * @throws IllegalArgumentException if the provided name is not a valid name.
+		 * @throws IOException if the data cannot be written.
+		 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
+		 * @since [NOW]
+		 */
+		public <BO extends BinaryObject> WadEntry addDataCollection(String entryName, Iterable<BO> data) throws IOException
+		{
+			return addDataCollectionAt(getEntryCount(), entryName, data);
+		}
+
+		/**
 		 * Adds data to this Wad, using <code>entryName</code> as the name of the new entry. 
 		 * The overhead for multiple additions may be expensive I/O-wise depending on the Wad implementation.
 		 * 
@@ -887,6 +906,28 @@ public class WadFile implements Wad, AutoCloseable
 		 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
 		 */
 		public <BO extends BinaryObject> WadEntry addDataAt(int index, String entryName, BO[] data) throws IOException
+		{
+			return addDataAt(index, entryName, BinaryObject.toBytes(data));
+		}
+
+		/**
+		 * Adds data to this Wad at a particular entry offset, using <code>entryName</code> as the name of the entry. 
+		 * The rest of the entries in the wad are shifted down one index. 
+		 * The BinaryObjects provided have all of their converted data concatenated together as one blob of contiguous data.
+		 * The overhead for multiple additions may be expensive I/O-wise depending on the Wad implementation.
+		 * 
+		 * @param index the index at which to add the entry.
+		 * @param entryName the name of the entry to add this as.
+		 * @param data the BinaryObjects to add as this wad's data (converted via {@link BinaryObject#toBytes()}).
+		 * @param <BO> a BinaryObject type.
+		 * @return a WadEntry that describes the added data.
+		 * @throws IllegalArgumentException if the provided name is not a valid name.
+		 * @throws IndexOutOfBoundsException if the provided index &lt; 0 or &gt; <code>getEntryCount()</code>.
+		 * @throws IOException if the data cannot be written.
+		 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
+		 * @since [NOW]
+		 */
+		public <BO extends BinaryObject> WadEntry addDataCollectionAt(int index, String entryName, Iterable<BO> data) throws IOException
 		{
 			return addDataAt(index, entryName, BinaryObject.toBytes(data));
 		}

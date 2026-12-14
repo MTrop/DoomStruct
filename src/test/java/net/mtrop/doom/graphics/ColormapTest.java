@@ -19,7 +19,7 @@ public final class ColormapTest
 	{
 		Logger logger = LoggingFactory.createConsoleLoggerFor(ColormapTest.class);
 		WadFile wad = new WadFile(args[0]);
-		for (Colormap colormap : wad.getDataAs("COLORMAP", Colormap.class, Colormap.LENGTH))
+		for (Colormap colormap : wad.getDataAsArray("COLORMAP", Colormap.class, Colormap.LENGTH))
 			logger.info(colormap);
 		wad.close();
 	}

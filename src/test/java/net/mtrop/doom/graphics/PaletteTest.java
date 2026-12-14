@@ -20,7 +20,7 @@ public final class PaletteTest
 		Logger logger = LoggingFactory.createConsoleLoggerFor(PaletteTest.class);
 		
 		WadFile wad = new WadFile(args[0]);
-		for (Palette pal : wad.getDataAs("PLAYPAL", Palette.class, Palette.LENGTH))
+		for (Palette pal : wad.getDataAsArray("PLAYPAL", Palette.class, Palette.LENGTH))
 			logger.info(pal);
 		wad.close();
 	}

@@ -21,7 +21,7 @@ public class HexenLinedefTest
 		
 		WadFile wad = new WadFile(args[0]);
 		int i = 0;
-		for (HexenLinedef object : wad.getDataAs("LINEDEFS", HexenLinedef.class, HexenLinedef.LENGTH))
+		for (HexenLinedef object : wad.getDataAsArray("LINEDEFS", HexenLinedef.class))
 			logger.info((i++) + " " + object);
 		wad.close();
 	}

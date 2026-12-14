@@ -21,7 +21,7 @@ public class HexenThingTest
 		
 		WadFile wad = new WadFile(args[0]);
 		int i = 0;
-		for (HexenThing object : wad.getDataAs("THINGS", HexenThing.class, HexenThing.LENGTH))
+		for (HexenThing object : wad.getDataAsArray("THINGS", HexenThing.class))
 			logger.info((i++) + " " + object);
 		wad.close();
 	}

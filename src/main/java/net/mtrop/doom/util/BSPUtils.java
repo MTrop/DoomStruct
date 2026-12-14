@@ -360,7 +360,7 @@ public final class BSPUtils
 		// Grab vertex info.
 		if (out.vertexes != null)
 		{
-			out.doomVerts = Arrays.asList(BinaryObject.create(DoomVertex.class, wad.getData(out.vertexes), out.vertexes.getSize() / DoomVertex.LENGTH));
+			out.doomVerts = wad.getDataAsList(out.vertexes, DoomVertex.class);
 		}
 		else if (out.textmap != null)
 		{

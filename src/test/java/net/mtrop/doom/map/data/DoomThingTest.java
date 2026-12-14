@@ -21,7 +21,7 @@ public class DoomThingTest
 		
 		WadFile wad = new WadFile(args[0]);
 		int i = 0;
-		for (DoomThing object : wad.getDataAs("THINGS", DoomThing.class, DoomThing.LENGTH))
+		for (DoomThing object : wad.getDataAsArray("THINGS", DoomThing.class))
 			logger.info((i++) + " " + object);
 		wad.close();
 	}

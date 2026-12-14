@@ -21,7 +21,7 @@ public class DoomSidedefTest
 		
 		WadFile wad = new WadFile(args[0]);
 		int i = 0;
-		for (DoomSidedef object : wad.getDataAs("SIDEDEFS", DoomSidedef.class, DoomSidedef.LENGTH))
+		for (DoomSidedef object : wad.getDataAsArray("SIDEDEFS", DoomSidedef.class))
 			logger.info((i++) + " " + object);
 		wad.close();
 	}

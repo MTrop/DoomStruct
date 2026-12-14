@@ -32,6 +32,9 @@ import net.mtrop.doom.struct.io.IOUtils;
  */
 public interface BinaryObject
 {
+	/** Constant to denote unknown lengths. */
+	static int LENGTH_UNKNOWN = -1;
+
 	/**
 	 * Gets the consistent byte length of this object, if each instance of this object has the same byte length.
 	 * @return the length of this object in bytes, or -1 if this object's length is variable.
@@ -55,7 +58,7 @@ public interface BinaryObject
 			Field staticLengthField = boClass.getField("LENGTH");
 			return (int)Reflect.getFieldValue(null, staticLengthField);
 		} catch (NoSuchFieldException | SecurityException e) {
-			return -1;
+			return LENGTH_UNKNOWN;
 		} 
 	}
 	
@@ -154,6 +157,22 @@ public interface BinaryObject
 	 * @since 2.4.0
 	 */
 	static <BO extends BinaryObject> byte[] toBytes(BO[] data)
+	{
+		ByteArrayOutputStream bos = Shared.CONVERSIONBUFFER.get();
+		bos.reset();
+		for (BO bo : data)
+			try {bo.writeBytes(bos);} catch (IOException e) {/* Should not happen. */}
+		return bos.toByteArray();
+	}
+
+	/**
+	 * Converts an array of BinaryObjects into bytes.
+	 * @param <BO> the BinaryObject type.
+	 * @param data the objects to convert.
+	 * @return the data bytes.
+	 * @since [NOW]
+	 */
+	static <BO extends BinaryObject> byte[] toBytes(Iterable<BO> data)
 	{
 		ByteArrayOutputStream bos = Shared.CONVERSIONBUFFER.get();
 		bos.reset();
@@ -265,6 +284,7 @@ public interface BinaryObject
 	 * @return an array of length <code>count</code> of the created objects.
 	 * @throws IllegalArgumentException if count is less than 0.
 	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 * @deprecated Use {@link #createArray(Class, byte[], int)} instead.
 	 */
 	static <BO extends BinaryObject> BO[] create(Class<BO> boClass, byte[] b, int count) throws IOException
 	{
@@ -283,9 +303,25 @@ public interface BinaryObject
 	 * @see #getByteLength()
 	 * @since [NOW]
 	 */
-	static <BO extends BinaryObject> BO[] createAll(Class<BO> boClass, byte[] b) throws IOException
+	static <BO extends BinaryObject> BO[] createArray(Class<BO> boClass, byte[] b) throws IOException
 	{
 		return read(boClass, new ByteArrayInputStream(b), b.length / getByteLengthFromClass(boClass));
+	}
+
+	/**
+	 * Creates an amount of objects of a specific class from a serialized byte array.
+	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
+	 * @param boClass the class to create.
+	 * @param b the array of bytes.
+	 * @param count the (maximum) amount of objects to read. 
+	 * @return an array of length <code>count</code> of the created objects.
+	 * @throws IllegalArgumentException if count is less than 0.
+	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
+	 * @since [NOW]
+	 */
+	static <BO extends BinaryObject> BO[] createArray(Class<BO> boClass, byte[] b, int count) throws IOException
+	{
+		return read(boClass, new ByteArrayInputStream(b), count);
 	}
 
 	/**

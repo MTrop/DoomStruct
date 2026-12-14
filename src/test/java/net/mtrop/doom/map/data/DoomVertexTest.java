@@ -21,7 +21,7 @@ public class DoomVertexTest
 		
 		WadFile wad = new WadFile(args[0]);
 		int i = 0;
-		for (DoomVertex object : wad.getDataAs("VERTEXES", DoomVertex.class, DoomVertex.LENGTH))
+		for (DoomVertex object : wad.getDataAsArray("VERTEXES", DoomVertex.class))
 			logger.info((i++) + " " + object);
 		wad.close();
 	}

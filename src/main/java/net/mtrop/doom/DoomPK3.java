@@ -326,12 +326,32 @@ public class DoomPK3 extends ZipFile
 	 * @throws ZipException if a ZIP format error has occurred
 	 * @throws IllegalStateException if the zip file has been closed 
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
-	 * @see BinaryObject#create(Class, byte[])
+	 * @deprecated Use {@link #getDataAsArray(String, Class, int)} instead.
 	 */
 	public <BO extends BinaryObject> BO[] getDataAs(String entryName, Class<BO> type, int objectLength) throws IOException
 	{
+		return getDataAsArray(entryName, type, objectLength);
+	}
+
+	/**
+	 * Retrieves the data for a particular entry as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count.
+	 * <p>The name is case-insensitive.
+	 * @param <BO> a type that extends BinaryObject.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ZipException if a ZIP format error has occurred
+	 * @throws IllegalStateException if the zip file has been closed 
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	public <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type) throws IOException
+	{
 		byte[] data = getData(entryName);
-		return data != null ? BinaryObject.create(type, data, data.length / objectLength) : null;
+		return data != null ? BinaryObject.createArray(type, data) : null;
 	}
 
 	/**
@@ -346,12 +366,53 @@ public class DoomPK3 extends ZipFile
 	 * @throws ZipException if a ZIP format error has occurred
 	 * @throws IllegalStateException if the zip file has been closed 
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
-	 * @see BinaryObject#create(Class, byte[])
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	public <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type, int objectLength) throws IOException
+	{
+		byte[] data = getData(entryName);
+		return data != null ? BinaryObject.createArray(type, data, data.length / objectLength) : null;
+	}
+
+	/**
+	 * Retrieves the data for a particular entry as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count.
+	 * <p>The name is case-insensitive.
+	 * @param <BO> a type that extends BinaryObject.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ZipException if a ZIP format error has occurred
+	 * @throws IllegalStateException if the zip file has been closed 
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 */
+	public <BO extends BinaryObject> List<BO> getDataAsList(String entryName, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entryName);
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data)) : null;
+	}
+
+	/**
+	 * Retrieves the data for a particular entry as a deserialized lump of multiple objects.
+	 * <p>The name is case-insensitive.
+	 * @param <BO> a type that extends BinaryObject.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ZipException if a ZIP format error has occurred
+	 * @throws IllegalStateException if the zip file has been closed 
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
 	 */
 	public <BO extends BinaryObject> List<BO> getDataAsList(String entryName, Class<BO> type, int objectLength) throws IOException
 	{
 		byte[] data = getData(entryName);
-		return data != null ? Arrays.asList(BinaryObject.create(type, data, data.length / objectLength)) : null;
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data, data.length / objectLength)) : null;
 	}
 
 	/**
@@ -446,6 +507,28 @@ public class DoomPK3 extends ZipFile
 	/**
 	 * Retrieves the data for a particular entry and returns it as 
 	 * a deserializing scanner iterator that returns independent instances of objects.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>The name is case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> a type that extends BinaryObject.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ZipException if a ZIP format error has occurred
+	 * @throws IllegalStateException if the zip file has been closed 
+	 * @since [NOw] 
+	 */
+	public <BO extends BinaryObject> Scanner<BO> getScanner(String entryName, Class<BO> type) throws IOException
+	{
+		if (!contains(entryName))
+			return null;
+		return BinaryObject.scanner(type, getInputStream(entryName));
+	}
+
+	/**
+	 * Retrieves the data for a particular entry and returns it as 
+	 * a deserializing scanner iterator that returns independent instances of objects.
 	 * <p>The name is case-insensitive.
 	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
 	 * @param <BO> a type that extends BinaryObject.
@@ -462,6 +545,31 @@ public class DoomPK3 extends ZipFile
 		if (!contains(entryName))
 			return null;
 		return BinaryObject.scanner(type, getInputStream(entryName), objectLength);
+	}
+
+	/**
+	 * Retrieves the data for a particular entry and returns it as 
+	 * a deserializing scanner iterator that returns the same object instance with its contents changed.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>This is useful for when you would want to quickly scan through a set of serialized objects while
+	 * ensuring low memory use. Do NOT store the references returned by <code>next()</code> anywhere as the contents
+	 * of that reference will be changed by the next call to <code>next()</code>.
+	 * <p>The name is case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> a type that extends BinaryObject.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ZipException if a ZIP format error has occurred
+	 * @throws IllegalStateException if the zip file has been closed
+	 * @since [NOW] 
+	 */
+	public <BO extends BinaryObject> BinaryObject.InlineScanner<BO> getInlineScanner(String entryName, Class<BO> type) throws IOException
+	{
+		if (!contains(entryName))
+			return null;
+		return BinaryObject.inlineScanner(type, getInputStream(entryName));
 	}
 
 	/**

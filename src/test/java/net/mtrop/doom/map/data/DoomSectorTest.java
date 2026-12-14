@@ -21,7 +21,7 @@ public class DoomSectorTest
 		
 		WadFile wad = new WadFile(args[0]);
 		int i = 0;
-		for (DoomSector object : wad.getDataAs("SECTORS", DoomSector.class, DoomSector.LENGTH))
+		for (DoomSector object : wad.getDataAsArray("SECTORS", DoomSector.class))
 			logger.info((i++) + " " + object);
 		wad.close();
 	}

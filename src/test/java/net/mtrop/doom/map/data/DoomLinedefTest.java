@@ -21,7 +21,7 @@ public class DoomLinedefTest
 		
 		WadFile wad = new WadFile(args[0]);
 		int i = 0;
-		for (DoomLinedef object : wad.getDataAs("LINEDEFS", DoomLinedef.class, DoomLinedef.LENGTH))
+		for (DoomLinedef object : wad.getDataAsArray("LINEDEFS", DoomLinedef.class))
 			logger.info((i++) + " " + object);
 		wad.close();
 	}

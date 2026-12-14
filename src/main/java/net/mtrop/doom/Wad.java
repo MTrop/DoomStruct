@@ -987,11 +987,11 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
 	 * @see BinaryObject#create(Class, byte[])
+	 * @deprecated Use {@link #getDataAsArray(int, Class, int)} instead. 
 	 */
 	default <BO extends BinaryObject> BO[] getDataAs(int n, Class<BO> type, int objectLength) throws IOException
 	{
-		byte[] data = getData(n);
-		return BinaryObject.create(type, data, data.length / objectLength);
+		return getDataAsArray(n, type, objectLength);
 	}
 
 	/**
@@ -1005,11 +1005,11 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#create(Class, byte[])
+	 * @deprecated Use {@link #getDataAsArray(String, Class, int)} instead. 
 	 */
 	default <BO extends BinaryObject> BO[] getDataAs(String entryName, Class<BO> type, int objectLength) throws IOException
 	{
-		byte[] data = getData(entryName);
-		return data != null ? BinaryObject.create(type, data, data.length / objectLength) : null;
+		return getDataAsArray(entryName, type, objectLength);
 	}
 
 	/**
@@ -1024,11 +1024,11 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#create(Class, byte[])
+	 * @deprecated Use {@link #getDataAsArray(String, int, Class, int)} instead. 
 	 */
 	default <BO extends BinaryObject> BO[] getDataAs(String entryName, int start, Class<BO> type, int objectLength) throws IOException
 	{
-		byte[] data = getData(entryName, start);
-		return data != null ? BinaryObject.create(type, data, data.length / objectLength) : null;
+		return getDataAsArray(entryName, start, type, objectLength);
 	}
 
 	/**
@@ -1043,11 +1043,11 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#create(Class, byte[])
+	 * @deprecated Use {@link #getDataAsArray(String, String, Class, int)} instead. 
 	 */
 	default <BO extends BinaryObject> BO[] getDataAs(String entryName, String startEntryName, Class<BO> type, int objectLength) throws IOException
 	{
-		byte[] data = getData(entryName, startEntryName);
-		return data != null ? BinaryObject.create(type, data, data.length / objectLength) : null;
+		return getDataAsArray(entryName, startEntryName, type, objectLength);
 	}
 
 	/**
@@ -1060,11 +1060,106 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
 	 * @see BinaryObject#create(Class, byte[])
+	 * @deprecated Use {@link #getDataAsArray(WadEntry, Class, int)} instead. 
 	 */
 	default <BO extends BinaryObject> BO[] getDataAs(WadEntry entry, Class<BO> type, int objectLength) throws IOException
 	{
+		return getDataAsArray(entry, type, objectLength);
+	}
+
+	/**
+	 * Retrieves the data of an entry at a particular index as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count.
+	 * @param <BO> the result type.
+	 * @param n the index of the entry in the Wad.
+	 * @param type the class type to deserialize into.
+	 * @return the data, deserialized.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BO[] getDataAsArray(int n, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(n);
+		return BinaryObject.createArray(type, data);
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count.
+	 * <p>The name is case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entryName);
+		return data != null ? BinaryObject.createArray(type, data) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting index as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count.
+	 * <p>The name is case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param start the index with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, int start, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entryName, start);
+		return data != null ? BinaryObject.createArray(type, data) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting entry (by name) as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count.
+	 * <p>The names are case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param startEntryName the starting entry (by name) with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, String startEntryName, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entryName, startEntryName);
+		return data != null ? BinaryObject.createArray(type, data) : null;
+	}
+
+	/**
+	 * Retrieves the data of the specified entry as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count.
+	 * @param <BO> the result type.
+	 * @param entry the entry to use.
+	 * @param type the class type to deserialize into.
+	 * @return the data, deserialized.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BO[] getDataAsArray(WadEntry entry, Class<BO> type) throws IOException
+	{
 		byte[] data = getData(entry);
-		return BinaryObject.create(type, data, data.length / objectLength);
+		return BinaryObject.createArray(type, data);
 	}
 
 	/**
@@ -1076,12 +1171,13 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return the data, deserialized.
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
-	 * @see BinaryObject#create(Class, byte[])
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
 	 */
-	default <BO extends BinaryObject> List<BO> getDataAsList(int n, Class<BO> type, int objectLength) throws IOException
+	default <BO extends BinaryObject> BO[] getDataAsArray(int n, Class<BO> type, int objectLength) throws IOException
 	{
 		byte[] data = getData(n);
-		return Arrays.asList(BinaryObject.create(type, data, data.length / objectLength));
+		return BinaryObject.createArray(type, data, data.length / objectLength);
 	}
 
 	/**
@@ -1094,12 +1190,13 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return the data, deserialized, or null if the entry doesn't exist.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
-	 * @see BinaryObject#create(Class, byte[])
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
 	 */
-	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, Class<BO> type, int objectLength) throws IOException
+	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type, int objectLength) throws IOException
 	{
 		byte[] data = getData(entryName);
-		return data != null ? Arrays.asList(BinaryObject.create(type, data, data.length / objectLength)) : null;
+		return data != null ? BinaryObject.createArray(type, data, data.length / objectLength) : null;
 	}
 
 	/**
@@ -1113,12 +1210,13 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return the data, deserialized, or null if the entry doesn't exist.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
-	 * @see BinaryObject#create(Class, byte[])
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
 	 */
-	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, int start, Class<BO> type, int objectLength) throws IOException
+	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, int start, Class<BO> type, int objectLength) throws IOException
 	{
 		byte[] data = getData(entryName, start);
-		return data != null ? Arrays.asList(BinaryObject.create(type, data, data.length / objectLength)) : null;
+		return data != null ? BinaryObject.createArray(type, data, data.length / objectLength) : null;
 	}
 
 	/**
@@ -1132,12 +1230,13 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return the data, deserialized, or null if the entry doesn't exist.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
-	 * @see BinaryObject#create(Class, byte[])
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
 	 */
-	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, String startEntryName, Class<BO> type, int objectLength) throws IOException
+	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, String startEntryName, Class<BO> type, int objectLength) throws IOException
 	{
 		byte[] data = getData(entryName, startEntryName);
-		return data != null ? Arrays.asList(BinaryObject.create(type, data, data.length / objectLength)) : null;
+		return data != null ? BinaryObject.createArray(type, data, data.length / objectLength) : null;
 	}
 
 	/**
@@ -1149,12 +1248,303 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return the data, deserialized.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
-	 * @see BinaryObject#create(Class, byte[])
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BO[] getDataAsArray(WadEntry entry, Class<BO> type, int objectLength) throws IOException
+	{
+		byte[] data = getData(entry);
+		return BinaryObject.createArray(type, data, data.length / objectLength);
+	}
+
+	/**
+	 * Retrieves the data of an entry at a particular index as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count (<code> b.length / getByteLengthFromClass(boClass)</code>).
+	 * @param <BO> the result type.
+	 * @param n the index of the entry in the Wad.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(int n, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(n);
+		return Arrays.asList(BinaryObject.createArray(type, data));
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count (<code> b.length / getByteLengthFromClass(boClass)</code>).
+	 * <p>The name is case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entryName);
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data)) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting index as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count (<code> b.length / getByteLengthFromClass(boClass)</code>).
+	 * <p>The name is case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param start the index with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, int start, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entryName, start);
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data)) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting entry (by name) as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count (<code> b.length / getByteLengthFromClass(boClass)</code>).
+	 * <p>The names are case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param startEntryName the starting entry (by name) with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, String startEntryName, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entryName, startEntryName);
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data)) : null;
+	}
+
+	/**
+	 * Retrieves the data of the specified entry as a deserialized lump of multiple objects.
+	 * This will use the object's consistent byte length to derive the count (<code> b.length / getByteLengthFromClass(boClass)</code>).
+	 * @param <BO> the result type.
+	 * @param entry the entry to use.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(WadEntry entry, Class<BO> type) throws IOException
+	{
+		byte[] data = getData(entry);
+		return Arrays.asList(BinaryObject.createArray(type, data));
+	}
+
+	/**
+	 * Retrieves the data of an entry at a particular index as a deserialized lump of multiple objects.
+	 * @param <BO> the result type.
+	 * @param n the index of the entry in the Wad.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(int n, Class<BO> type, int objectLength) throws IOException
+	{
+		byte[] data = getData(n);
+		return Arrays.asList(BinaryObject.createArray(type, data, data.length / objectLength));
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry as a deserialized lump of multiple objects.
+	 * <p>The name is case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, Class<BO> type, int objectLength) throws IOException
+	{
+		byte[] data = getData(entryName);
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data, data.length / objectLength)) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting index as a deserialized lump of multiple objects.
+	 * <p>The name is case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param start the index with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, int start, Class<BO> type, int objectLength) throws IOException
+	{
+		byte[] data = getData(entryName, start);
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data, data.length / objectLength)) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting entry (by name) as a deserialized lump of multiple objects.
+	 * <p>The names are case-insensitive.
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param startEntryName the starting entry (by name) with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized, or null if the entry doesn't exist.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
+	 */
+	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, String startEntryName, Class<BO> type, int objectLength) throws IOException
+	{
+		byte[] data = getData(entryName, startEntryName);
+		return data != null ? Arrays.asList(BinaryObject.createArray(type, data, data.length / objectLength)) : null;
+	}
+
+	/**
+	 * Retrieves the data of the specified entry as a deserialized lump of multiple objects.
+	 * @param <BO> the result type.
+	 * @param entry the entry to use.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each individual object in bytes.
+	 * @return the data, deserialized.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
+	 * @see BinaryObject#createArray(Class, byte[])
 	 */
 	default <BO extends BinaryObject> List<BO> getDataAsList(WadEntry entry, Class<BO> type, int objectLength) throws IOException
 	{
 		byte[] data = getData(entry);
-		return Arrays.asList(BinaryObject.create(type, data, data.length / objectLength));
+		return Arrays.asList(BinaryObject.createArray(type, data, data.length / objectLength));
+	}
+
+	/**
+	 * Retrieves the data of a particular entry at a specific index and returns it as 
+	 * a deserializing scanner iterator that returns independent instances of objects.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>Use of this to iterate through objects may be preferable when all of them in a lump do not need to be scanned or deserialized.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param n the index of the entry.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(int n, Class<BO> type) throws IOException
+	{
+		return BinaryObject.scanner(type, getInputStream(n));
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry and returns it as 
+	 * a deserializing scanner iterator that returns independent instances of objects.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>Use of this to iterate through objects may be preferable when all of them in a lump do not need to be scanned or deserialized.
+	 * <p>The name is case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link Scanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(String entryName, Class<BO> type) throws IOException
+	{
+		InputStream in = getInputStream(entryName);
+		return in != null ? BinaryObject.scanner(type, in) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting index and returns it as 
+	 * a deserializing scanner iterator that returns independent instances of objects.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>Use of this to iterate through objects may be preferable when all of them in a lump do not need to be scanned or deserialized.
+	 * <p>The name is case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link Scanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param start the index with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(String entryName, int start, Class<BO> type) throws IOException
+	{
+		InputStream in = getInputStream(entryName, start);
+		return in != null ? BinaryObject.scanner(type, in) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting entry (by name) and returns it as 
+	 * a deserializing scanner iterator that returns independent instances of objects.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>Use of this to iterate through objects may be preferable when all of them in a lump do not need to be scanned or deserialized.
+	 * <p>The names are case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link Scanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param startEntryName the starting entry (by name) with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(String entryName, String startEntryName, Class<BO> type) throws IOException
+	{
+		InputStream in = getInputStream(entryName, startEntryName);
+		return in != null ? BinaryObject.scanner(type, in) : null;
+	}
+
+	/**
+	 * Retrieves the data of the specified entry and returns it as 
+	 * a deserializing scanner iterator that returns independent instances of objects.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>Use of this to iterate through objects may be preferable when all of them in a lump do not need to be scanned or deserialized.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link Scanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entry the entry to use.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(WadEntry entry, Class<BO> type) throws IOException
+	{
+		return BinaryObject.scanner(type, getInputStream(entry));
 	}
 
 	/**
@@ -1250,6 +1640,112 @@ public interface Wad extends Iterable<WadEntry>
 	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(WadEntry entry, Class<BO> type, int objectLength) throws IOException
 	{
 		return BinaryObject.scanner(type, getInputStream(entry), objectLength);
+	}
+
+	/**
+	 * Retrieves the data of a particular entry at a specific index and returns it as 
+	 * a deserializing scanner iterator that returns the same object instance with its contents changed.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>This is useful for when you would want to quickly scan through a set of serialized objects while
+	 * ensuring low memory use. Do NOT store the references returned by <code>next()</code> anywhere as the contents
+	 * of that reference will be changed by the next call to <code>next()</code>.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param n the index of the entry.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 */
+	default <BO extends BinaryObject> BinaryObject.InlineScanner<BO> getInlineScanner(int n, Class<BO> type) throws IOException
+	{
+		InputStream in = getInputStream(n);
+		return BinaryObject.inlineScanner(type, in);
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry and returns it as 
+	 * a deserializing scanner iterator that returns the same object instance with its contents changed.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>This is useful for when you would want to quickly scan through a set of serialized objects while
+	 * ensuring low memory use. Do NOT store the references returned by <code>next()</code> anywhere as the contents
+	 * of that reference will be changed by the next call to <code>next()</code>.
+	 * <p>The name is case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 */
+	default <BO extends BinaryObject> BinaryObject.InlineScanner<BO> getInlineScanner(String entryName, Class<BO> type) throws IOException
+	{
+		InputStream in = getInputStream(entryName);
+		return in != null ? BinaryObject.inlineScanner(type, in) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting index and returns it as 
+	 * a deserializing scanner iterator that returns the same object instance with its contents changed.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>This is useful for when you would want to quickly scan through a set of serialized objects while
+	 * ensuring low memory use. Do NOT store the references returned by <code>next()</code> anywhere as the contents
+	 * of that reference will be changed by the next call to <code>next()</code>.
+	 * <p>The name is case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param start the index with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 */
+	default <BO extends BinaryObject> BinaryObject.InlineScanner<BO> getInlineScanner(String entryName, int start, Class<BO> type) throws IOException
+	{
+		InputStream in = getInputStream(entryName, start);
+		return in != null ? BinaryObject.inlineScanner(type, in) : null;
+	}
+
+	/**
+	 * Retrieves the data of the first occurrence of a particular entry from a starting entry (by name) and returns it as 
+	 * a deserializing scanner iterator that returns the same object instance with its contents changed.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>This is useful for when you would want to quickly scan through a set of serialized objects while
+	 * ensuring low memory use. Do NOT store the references returned by <code>next()</code> anywhere as the contents
+	 * of that reference will be changed by the next call to <code>next()</code>.
+	 * <p>The names are case-insensitive.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entryName the name of the entry to find.
+	 * @param startEntryName the starting entry (by name) with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data, or null if the entry can't be found.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 */
+	default <BO extends BinaryObject> BinaryObject.InlineScanner<BO> getInlineScanner(String entryName, String startEntryName, Class<BO> type) throws IOException
+	{
+		InputStream in = getInputStream(entryName, startEntryName);
+		return in != null ? BinaryObject.inlineScanner(type, in) : null;
+	}
+
+	/**
+	 * Retrieves the data of the specified entry and returns it as a 
+	 * deserializing scanner iterator that returns the same object instance with its contents changed.
+	 * This will take the object's denoted length as the consistent length.
+	 * <p>This is useful for when you would want to quickly scan through a set of serialized objects while
+	 * ensuring low memory use. Do NOT store the references returned by <code>next()</code> anywhere as the contents
+	 * of that reference will be changed by the next call to <code>next()</code>.
+	 * <p>If you don't intend to read the entirety of the entry via the {@link InlineScanner}, close it after you finish (or use a try-with-resources block)!
+	 * @param <BO> the result type.
+	 * @param entry the entry to use.
+	 * @param type the class type to deserialize into.
+	 * @return a scanner for the data.
+	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
+	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
+	 */
+	default <BO extends BinaryObject> BinaryObject.InlineScanner<BO> getInlineScanner(WadEntry entry, Class<BO> type) throws IOException
+	{
+		return BinaryObject.inlineScanner(type, getInputStream(entry));
 	}
 
 	/**
@@ -1832,6 +2328,25 @@ public interface Wad extends Iterable<WadEntry>
 	}
 
 	/**
+	 * Adds data to this Wad, using <code>entryName</code> as the name of the new entry.
+	 * The BinaryObjects provided have all of their converted data concatenated together as one blob of contiguous data.
+	 * The overhead for multiple individual additions may be expensive I/O-wise depending on the Wad implementation.
+	 * 
+	 * @param entryName the name of the entry to add this as.
+	 * @param data the BinaryObjects to add as this wad's data (converted via {@link BinaryObject#toBytes()}).
+	 * @param <BO> a BinaryObject type.
+	 * @return a WadEntry that describes the added data.
+	 * @throws IllegalArgumentException if the provided name is not a valid name.
+	 * @throws IOException if the data cannot be written.
+	 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> WadEntry addDataCollection(String entryName, Iterable<BO> data) throws IOException
+	{
+		return addDataAt(getEntryCount(), entryName, BinaryObject.toBytes(data));
+	}
+
+	/**
 	 * Adds data to this Wad, using <code>entryName</code> as the name of the new entry. 
 	 * The overhead for multiple individual additions may be expensive I/O-wise depending on the Wad implementation.
 	 * 
@@ -1966,6 +2481,28 @@ public interface Wad extends Iterable<WadEntry>
 	 * @since 2.2.0
 	 */
 	default <BO extends BinaryObject> WadEntry addDataAt(int index, String entryName, BO[] data) throws IOException
+	{
+		return addDataAt(index, entryName, BinaryObject.toBytes(data));
+	}
+
+	/**
+	 * Adds data to this Wad at a particular entry offset, using <code>entryName</code> as the name of the entry. 
+	 * The rest of the entries in the wad are shifted down one index. 
+	 * The BinaryObjects provided have all of their converted data concatenated together as one blob of contiguous data.
+	 * The overhead for multiple individual additions may be expensive I/O-wise depending on the Wad implementation.
+	 * 
+	 * @param index the index at which to add the entry.
+	 * @param entryName the name of the entry to add this as.
+	 * @param data the BinaryObjects to add as this wad's data (converted via {@link BinaryObject#toBytes()}).
+	 * @param <BO> a BinaryObject type.
+	 * @return a WadEntry that describes the added data.
+	 * @throws IllegalArgumentException if the provided name is not a valid name.
+	 * @throws IndexOutOfBoundsException if the provided index &lt; 0 or &gt; <code>getEntryCount()</code>.
+	 * @throws IOException if the data cannot be written.
+	 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
+	 * @since [NOW]
+	 */
+	default <BO extends BinaryObject> WadEntry addDataCollectionAt(int index, String entryName, Iterable<BO> data) throws IOException
 	{
 		return addDataAt(index, entryName, BinaryObject.toBytes(data));
 	}

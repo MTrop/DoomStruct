@@ -174,11 +174,17 @@ public class Flat implements BinaryObject, GraphicObject
 		// always opaque.
 		return 255;
 	}
+	
+	@Override
+	public int getByteLength() 
+	{
+		return width * height;
+	}
 
 	@Override
 	public void readBytes(InputStream in) throws IOException
 	{
-		int len = width * height;
+		int len = getByteLength();
 		for (int i = 0; i < len; i++)
 		{
 			int b = in.read();
