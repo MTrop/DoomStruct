@@ -137,23 +137,23 @@ public final class MapUtils
 			switch (name)
 			{
 				case LUMP_THINGS:
-					map.setThings(wad.getDataAsList(entry, DoomThing.class, DoomThing.LENGTH));
+					map.setThings(wad.getDataAsList(entry, DoomThing.class));
 					break;
 
 				case LUMP_SECTORS:
-					map.setSectors(wad.getDataAsList(entry, DoomSector.class, DoomSector.LENGTH));
+					map.setSectors(wad.getDataAsList(entry, DoomSector.class));
 					break;
 
 				case LUMP_VERTICES:
-					map.setVertices(wad.getDataAsList(entry, DoomVertex.class, DoomVertex.LENGTH));
+					map.setVertices(wad.getDataAsList(entry, DoomVertex.class));
 					break;
 
 				case LUMP_SIDEDEFS:
-					map.setSidedefs(wad.getDataAsList(entry, DoomSidedef.class, DoomSidedef.LENGTH));
+					map.setSidedefs(wad.getDataAsList(entry, DoomSidedef.class));
 					break;
 
 				case LUMP_LINEDEFS:
-					map.setLinedefs(wad.getDataAsList(entry, DoomLinedef.class, DoomLinedef.LENGTH));
+					map.setLinedefs(wad.getDataAsList(entry, DoomLinedef.class));
 					break;
 			}
 		}
@@ -216,23 +216,23 @@ public final class MapUtils
 			switch (name)
 			{
 				case LUMP_THINGS:
-					map.setThings(wad.getDataAsList(entry, HexenThing.class, HexenThing.LENGTH));
+					map.setThings(wad.getDataAsList(entry, HexenThing.class));
 					break;
 	
 				case LUMP_SECTORS:
-					map.setSectors(wad.getDataAsList(entry, DoomSector.class, DoomSector.LENGTH));
+					map.setSectors(wad.getDataAsList(entry, DoomSector.class));
 					break;
 	
 				case LUMP_VERTICES:
-					map.setVertices(wad.getDataAsList(entry, DoomVertex.class, DoomVertex.LENGTH));
+					map.setVertices(wad.getDataAsList(entry, DoomVertex.class));
 					break;
 	
 				case LUMP_SIDEDEFS:
-					map.setSidedefs(wad.getDataAsList(entry, DoomSidedef.class, DoomSidedef.LENGTH));
+					map.setSidedefs(wad.getDataAsList(entry, DoomSidedef.class));
 					break;
 	
 				case LUMP_LINEDEFS:
-					map.setLinedefs(wad.getDataAsList(entry, HexenLinedef.class, HexenLinedef.LENGTH));
+					map.setLinedefs(wad.getDataAsList(entry, HexenLinedef.class));
 					break;
 			}
 		}

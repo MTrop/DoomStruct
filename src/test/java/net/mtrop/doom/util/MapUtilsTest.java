@@ -126,6 +126,84 @@ public final class MapUtilsTest
 	}
 
 	@Test
+	public void doDoomMapTest() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM, (wad) -> {
+			try {
+				return MapUtils.createDoomMap(wad, 0);
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doDoomMapTest2() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM, (wad) -> {
+			try {
+				return MapUtils.createDoomMap(wad, "MAP07");
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doHexenMapTest() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_HEXEN, (wad) -> {
+			try {
+				return MapUtils.createHexenMap(wad, 0);
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doHexenMapTest2() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_HEXEN, (wad) -> {
+			try {
+				return MapUtils.createHexenMap(wad, "MAP01");
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doUDMFMapTest() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_UDMF, (wad) -> {
+			try {
+				return MapUtils.createUDMFMap(wad, 0);
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
+	public void doUDMFMapTest2() throws Exception
+	{
+		 assertNotNull(WadUtils.openWadAndGet(TEST_UDMF, (wad) -> {
+			try {
+				return MapUtils.createUDMFMap(wad, "DM01");
+			} catch (MapException e) {
+				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
+				return null;
+			}
+		 }));
+	}
+
+	@Test
 	public void doDoomBSPTypeTest() throws Exception
 	{
 		assertEquals(BSPFormat.DOOM, WadUtils.openWadAndGet(TEST_DOOM, (wad) ->
