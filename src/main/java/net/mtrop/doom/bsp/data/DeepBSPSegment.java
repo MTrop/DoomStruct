@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-import net.mtrop.doom.object.BinaryObject;
 import net.mtrop.doom.struct.io.SerialReader;
 import net.mtrop.doom.struct.io.SerialWriter;
 import net.mtrop.doom.util.RangeUtils;
@@ -21,15 +20,10 @@ import net.mtrop.doom.util.RangeUtils;
  * @author Matthew Tropiano
  * @since 2.23.0
  */
-public class DeepBSPSegment implements BinaryObject 
+public class DeepBSPSegment implements BSPSegment 
 {
 	/** Byte length of this object. */
 	public static final int LENGTH = 16;
-
-	/** Direction along linedef (same). */
-	public final static boolean DIRECTION_SAME_AS_LINEDEF = false;
-	/** Direction along linedef (opposite). */
-	public final static boolean DIRECTION_OPPOSITE_LINEDEF = true;
 
 	/** Binary angle. */
 	public final static int ANGLE_EAST = 0;
@@ -67,101 +61,75 @@ public class DeepBSPSegment implements BinaryObject
 		this.offset = 0;
 	}
 
-	/** 
-	 * @return this Seg's start vertex index reference. 
-	 */
+	@Override
 	public int getVertexStartIndex()
 	{
 		return vertexStartIndex;
 	}
 
-	/** 
-	 * Sets this Seg's start vertex index reference. 
-	 * @param vertexStartIndex the index.
-	 */
+	@Override
 	public void setVertexStartIndex(int vertexStartIndex)
 	{
 		this.vertexStartIndex = vertexStartIndex;
 	}
 
-	/** 
-	 * @return this Seg's ending vertex index reference. 
-	 */
+	@Override
 	public int getVertexEndIndex()
 	{
 		return vertexEndIndex;
 	}
 
+	@Override
 	public void setVertexEndIndex(int vertexEndIndex)
 	{
 		this.vertexEndIndex = vertexEndIndex;
 	}
 
+	@Override
 	public int getAngle() 
 	{
 		return angle;
 	}
 
-	/** 
-	 * Sets this Seg's short angle reference. 
-	 * @param angle the binary angle (unsigned).
-	 * @throws IllegalArgumentException if the angle is out of range (0 to 65535).
-	 */
+	@Override
 	public void setAngle(int angle)
 	{
 		RangeUtils.checkShortUnsigned("Angle", angle);
 		this.angle = angle;
 	}
 
-	/** 
-	 * @return this Seg's linedef index reference. 
-	 */
+	@Override
 	public int getLinedefIndex()
 	{
 		return linedefIndex;
 	}
 
-	/** 
-	 * Sets this Seg's linedef index reference. 
-	 * @param linedefIndex the linedef index (unsigned).
-	 * @throws IllegalArgumentException if the index is out of range (0 to 65535).
-	 */
+	@Override
 	public void setLinedefIndex(int linedefIndex)
 	{
 		RangeUtils.checkShortUnsigned("Linedef index", linedefIndex);
 		this.linedefIndex = linedefIndex;
 	}
 
-	/**
-	 * @return true if this seg's direction is flipped.
-	 */
-	public boolean isDirectionFlipped() 
+	@Override
+	public boolean getDirection() 
 	{
 		return flipDirection;
 	}
 
-	/**
-	 * Check if this seg's direction is flipped.
-	 * @param flipDirection true if so, false if not.
-	 */
-	public void setDirectionFlipped(boolean flipDirection)
+	@Override
+	public void setDirection(boolean flipDirection)
 	{
 		this.flipDirection = flipDirection;
 	}
 
-	/** 
-	 * @return Gets this Seg's offset.
-	 */
+	@Override
 	public int getOffset()
 	{
 		return offset;
 	}
 
-	/** 
-	 * Sets this Seg's offset. 
-	 * @param offset the offset along the seg.
-	 * @throws IllegalArgumentException if the offset is out of range (0 to 65535).
-	 */
+	@Override
 	public void setOffset(int offset)
 	{
 		RangeUtils.checkShortUnsigned("Offset", offset);

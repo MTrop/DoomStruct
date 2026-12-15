@@ -224,7 +224,7 @@ public final class MapUtilsTest
 	{
 		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM, (wad) -> {
 			try {
-				return BSPUtils.createBSPTree(wad, 0);
+				return BSPUtils.createDoomBSPTree(wad, 0);
 			} catch (MapException e) {
 				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
 				return null;
@@ -237,7 +237,7 @@ public final class MapUtilsTest
 	{
 		 assertNotNull(WadUtils.openWadAndGet(TEST_DOOM, (wad) -> {
 			try {
-				return BSPUtils.createBSPTree(wad, "MAP07");
+				return BSPUtils.createDoomBSPTree(wad, "MAP07");
 			} catch (MapException e) {
 				System.err.println(e.getClass().getSimpleName() + ": " + e.getLocalizedMessage());
 				return null;

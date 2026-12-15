@@ -13,18 +13,18 @@ import java.util.zip.InflaterInputStream;
 import net.mtrop.doom.Wad;
 import net.mtrop.doom.WadEntry;
 import net.mtrop.doom.bsp.BSPFormat;
-import net.mtrop.doom.bsp.BSPTree;
 import net.mtrop.doom.bsp.DeepBSPTree;
+import net.mtrop.doom.bsp.DoomBSPTree;
 import net.mtrop.doom.bsp.XGL2BSPTree;
 import net.mtrop.doom.bsp.XGL3BSPTree;
 import net.mtrop.doom.bsp.XGLNBSPTree;
 import net.mtrop.doom.bsp.XNODBSPTree;
-import net.mtrop.doom.bsp.data.BSPNode;
-import net.mtrop.doom.bsp.data.BSPSegment;
-import net.mtrop.doom.bsp.data.BSPSubsector;
 import net.mtrop.doom.bsp.data.DeepBSPNode;
 import net.mtrop.doom.bsp.data.DeepBSPSegment;
 import net.mtrop.doom.bsp.data.DeepBSPSubsector;
+import net.mtrop.doom.bsp.data.DoomBSPNode;
+import net.mtrop.doom.bsp.data.DoomBSPSegment;
+import net.mtrop.doom.bsp.data.DoomBSPSubsector;
 import net.mtrop.doom.bsp.data.XGL2BSPSegment;
 import net.mtrop.doom.bsp.data.XGL3BSPNode;
 import net.mtrop.doom.bsp.data.XGLNBSPSegment;
@@ -186,15 +186,15 @@ public final class BSPUtils
 	}
 
 	/**
-	 * Creates a {@link BSPTree} from an entry index in a {@link Wad} that denotes a map header.
+	 * Creates a {@link DoomBSPTree} from an entry index in a {@link Wad} that denotes a map header.
 	 * @param wad the WAD to read from.
 	 * @param index the index of the map header entry.
-	 * @return a BSPTree with all objects set.
+	 * @return a DoomBSPTree with all objects set.
 	 * @throws MapException if map information is incomplete, or can't be found.
 	 * @throws IOException if the WAD can't be read from.
 	 * @throws UnsupportedOperationException if attempting to read from a {@link Wad} type that does not contain data.
 	 */
-	public static BSPTree createBSPTree(Wad wad, int index) throws MapException, IOException
+	public static DoomBSPTree createDoomBSPTree(Wad wad, int index) throws MapException, IOException
 	{
 		int count = MapUtils.getMapEntryCount(wad, index);
 		
@@ -221,31 +221,31 @@ public final class BSPUtils
 		if (nodes == null)
 			throw new MapException("BSP Tree information is incomplete. Missing NODES.");
 		
-		BSPTree out = new BSPTree();
-		out.setSegments(wad.getDataAsList(segs, BSPSegment.class, BSPSegment.LENGTH));
-		out.setSubsectors(wad.getDataAsList(ssectors, BSPSubsector.class, BSPSubsector.LENGTH));
-		out.setNodes(wad.getDataAsList(nodes, BSPNode.class, BSPNode.LENGTH));
+		DoomBSPTree out = new DoomBSPTree();
+		out.setSegments(wad.getDataAsList(segs, DoomBSPSegment.class));
+		out.setSubsectors(wad.getDataAsList(ssectors, DoomBSPSubsector.class));
+		out.setNodes(wad.getDataAsList(nodes, DoomBSPNode.class));
 		
 		return out;
 	}
 
 	/**
-	 * Creates a {@link BSPTree} from a starting map entry in a {@link Wad}.
+	 * Creates a {@link DoomBSPTree} from a starting map entry in a {@link Wad}.
 	 * If there is more than one header in the WAD that matches the provided header, the last one is found.
 	 * @param wad the WAD to read from.
 	 * @param headerName the map header name to search for.
-	 * @return a BSPTree with all objects set.
+	 * @return a DoomBSPTree with all objects set.
 	 * @throws MapException if map information is incomplete, or can't be found.
 	 * @throws IOException if the WAD can't be read from.
 	 * @throws UnsupportedOperationException if attempting to read from a {@link Wad} type that does not contain data.
 	 */
-	public static BSPTree createBSPTree(Wad wad, String headerName) throws MapException, IOException
+	public static DoomBSPTree createDoomBSPTree(Wad wad, String headerName) throws MapException, IOException
 	{
 		int index = wad.lastIndexOf(headerName);
 		if (index < 0)
 			throw new MapException("Cannot find map by header name "+headerName);
 		
-		return createBSPTree(wad, index);
+		return createDoomBSPTree(wad, index);
 	}
 	
 	/**

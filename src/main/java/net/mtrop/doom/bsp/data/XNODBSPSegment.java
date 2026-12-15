@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-import net.mtrop.doom.object.BinaryObject;
 import net.mtrop.doom.struct.io.SerialReader;
 import net.mtrop.doom.struct.io.SerialWriter;
 import net.mtrop.doom.util.RangeUtils;
@@ -21,7 +20,7 @@ import net.mtrop.doom.util.RangeUtils;
  * @author Matthew Tropiano
  * @since 2.23.0
  */
-public class XNODBSPSegment implements BinaryObject
+public class XNODBSPSegment implements XNODSegment
 {
 	/** Byte length of this object. */
 	public static final int LENGTH = 11;
@@ -34,88 +33,68 @@ public class XNODBSPSegment implements BinaryObject
 	/** This Seg's linedef index. */
 	protected int linedefIndex;
 	/** If this Seg's direction is flipped. */
-	protected boolean flipDirection;
+	protected boolean direction;
 
+	/**
+	 * Creates a new XNODBSPSegment.
+	 */
 	public XNODBSPSegment()
 	{
 		this.vertexStartIndex = 0;
 		this.vertexEndIndex = 0;
 		this.linedefIndex = 0;
-		this.flipDirection = false;
+		this.direction = false;
 	}
 	
-	/** 
-	 * @return this Seg's start vertex index reference. 
-	 */
+	@Override
 	public int getVertexStartIndex()
 	{
 		return vertexStartIndex;
 	}
 
-	/** 
-	 * Sets this Seg's start vertex index reference. 
-	 * @param vertexStartIndex the index.
-	 * @throws IllegalArgumentException if the index is out of range (0 to Integer.MAX_VALUE).
-	 */
+	@Override
 	public void setVertexStartIndex(int vertexStartIndex)
 	{
 		RangeUtils.checkRange("Vertex Start Index", 0, Integer.MAX_VALUE, linedefIndex);
 		this.vertexStartIndex = vertexStartIndex;
 	}
 
-	/** 
-	 * @return this Seg's ending vertex index reference. 
-	 */
+	@Override
 	public int getVertexEndIndex()
 	{
 		return vertexEndIndex;
 	}
 
-	/** 
-	 * Sets this Seg's end vertex index reference. 
-	 * @param vertexEndIndex the index.
-	 * @throws IllegalArgumentException if the index is out of range (0 to Integer.MAX_VALUE).
-	 */
+	@Override
 	public void setVertexEndIndex(int vertexEndIndex)
 	{
 		RangeUtils.checkRange("Vertex End Index", 0, Integer.MAX_VALUE, linedefIndex);
 		this.vertexEndIndex = vertexEndIndex;
 	}
 
-	/** 
-	 * @return this Seg's linedef index reference. 
-	 */
+	@Override
 	public int getLinedefIndex()
 	{
 		return linedefIndex;
 	}
 
-	/** 
-	 * Sets this Seg's linedef index reference. 
-	 * @param linedefIndex the linedef index (unsigned).
-	 * @throws IllegalArgumentException if the index is out of range (0 to 65535).
-	 */
+	@Override
 	public void setLinedefIndex(int linedefIndex)
 	{
 		RangeUtils.checkShortUnsigned("Linedef index", linedefIndex);
 		this.linedefIndex = linedefIndex;
 	}
 
-	/**
-	 * @return true if this seg's direction is flipped.
-	 */
-	public boolean isDirectionFlipped() 
+	@Override
+	public boolean getDirection() 
 	{
-		return flipDirection;
+		return direction;
 	}
 
-	/**
-	 * Check if this seg's direction is flipped.
-	 * @param flipDirection true if so, false if not.
-	 */
-	public void setDirectionFlipped(boolean flipDirection)
+	@Override
+	public void setDirection(boolean flipDirection)
 	{
-		this.flipDirection = flipDirection;
+		this.direction = flipDirection;
 	}
 
 	@Override
@@ -125,7 +104,7 @@ public class XNODBSPSegment implements BinaryObject
 		vertexStartIndex = sr.readInt(in);
 		vertexEndIndex = sr.readInt(in);
 		linedefIndex = sr.readUnsignedShort(in);
-		flipDirection = sr.readByte(in) != 0;
+		direction = sr.readByte(in) != 0;
 	}
 
 	@Override
@@ -135,7 +114,7 @@ public class XNODBSPSegment implements BinaryObject
 		sw.writeInt(out, vertexStartIndex);
 		sw.writeInt(out, vertexEndIndex);
 		sw.writeUnsignedShort(out, linedefIndex);
-		sw.writeByte(out, flipDirection ? (byte)-1 : 0);
+		sw.writeByte(out, direction ? (byte)-1 : 0);
 	}
 
 }

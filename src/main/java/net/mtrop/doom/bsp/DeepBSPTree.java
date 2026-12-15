@@ -19,7 +19,7 @@ import net.mtrop.doom.bsp.data.DeepBSPSubsector;
  * @author Matthew Tropiano
  * @since 2.23.0
  */
-public class DeepBSPTree
+public class DeepBSPTree implements BSPTree<DeepBSPNode, DeepBSPSegment, DeepBSPSubsector>
 {
 	/** Nodes: List of Segments. */
 	private List<DeepBSPSegment> segments;
@@ -28,6 +28,9 @@ public class DeepBSPTree
 	/** Nodes: List of Nodes. */
 	private List<DeepBSPNode> nodes;
 	
+	/**
+	 * Creates an empty Deep BSP Tree.
+	 */
 	public DeepBSPTree()
 	{
 		segments = new ArrayList<>(1024);
@@ -44,7 +47,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * Replaces the list of segments in the map.
+	 * Replaces the list of segments in the tree.
 	 * Input objects are copied to the underlying list.
 	 * @param segments the new list of segments.
 	 */
@@ -56,7 +59,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * Adds a segment to this map.
+	 * Adds a segment to this tree.
 	 * @param segment the segment to add.
 	 */
 	public void addSegment(DeepBSPSegment segment)
@@ -65,7 +68,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * @return the amount of segments in this map.
+	 * @return the amount of segments in this tree.
 	 */
 	public int getSegmentCount()
 	{
@@ -91,7 +94,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * Replaces the list of subsectors in the map.
+	 * Replaces the list of subsectors in the tree.
 	 * Input objects are copied to the underlying list.
 	 * @param subsectors the new list of subsectors.
 	 */
@@ -103,7 +106,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * Adds a subsector to this map.
+	 * Adds a subsector to this tree.
 	 * @param subsector the subsector to add.
 	 */
 	public void addSubsector(DeepBSPSubsector subsector)
@@ -112,7 +115,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * @return the amount of subsectors in this map.
+	 * @return the amount of subsectors in this tree.
 	 */
 	public int getSubsectorCount()
 	{
@@ -138,7 +141,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * Replaces the list of nodes in the map.
+	 * Replaces the list of nodes in the tree.
 	 * Input objects are copied to the underlying list.
 	 * @param nodes the new list of nodes.
 	 */
@@ -150,7 +153,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * Adds a node to this map.
+	 * Adds a node to this tree.
 	 * @param node the node to add.
 	 */
 	public void addNode(DeepBSPNode node)
@@ -159,7 +162,7 @@ public class DeepBSPTree
 	}
 
 	/**
-	 * @return the amount of nodes in this map.
+	 * @return the amount of nodes in this tree.
 	 */
 	public int getNodeCount()
 	{

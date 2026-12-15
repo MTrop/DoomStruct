@@ -48,7 +48,7 @@ public class XGL2BSPTree
 	}
 	
 	/**
-	 * Replaces the list of vertices in the map.
+	 * Replaces the list of vertices in the tree.
 	 * Input objects are copied to the underlying list.
 	 * @param vertices the new list of vertices.
 	 */
@@ -60,7 +60,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * Adds a vertex to this map.
+	 * Adds a vertex to this tree.
 	 * @param vertex the vertex to add.
 	 */
 	public void addVertex(XNODBSPVertex vertex)
@@ -69,7 +69,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * @return the amount of vertices in this map.
+	 * @return the amount of vertices in this tree.
 	 */
 	public int getVertexCount()
 	{
@@ -95,7 +95,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * Replaces the list of segments in the map.
+	 * Replaces the list of segments in the tree.
 	 * Input objects are copied to the underlying list.
 	 * @param segments the new list of segments.
 	 */
@@ -107,7 +107,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * Adds a segment to this map.
+	 * Adds a segment to this tree.
 	 * @param segment the segment to add.
 	 */
 	public void addSegment(XGL2BSPSegment segment)
@@ -116,7 +116,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * @return the amount of segments in this map.
+	 * @return the amount of segments in this tree.
 	 */
 	public int getSegmentCount()
 	{
@@ -142,7 +142,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * Replaces the list of subsectors in the map.
+	 * Replaces the list of subsectors in the tree.
 	 * Input objects are copied to the underlying list.
 	 * @param subsectors the new list of subsectors.
 	 */
@@ -154,7 +154,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * Adds a subsector to this map.
+	 * Adds a subsector to this tree.
 	 * @param subsector the subsector to add.
 	 */
 	public void addSubsector(XNODBSPSubsector subsector)
@@ -163,7 +163,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * @return the amount of subsectors in this map.
+	 * @return the amount of subsectors in this tree.
 	 */
 	public int getSubsectorCount()
 	{
@@ -189,7 +189,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * Replaces the list of nodes in the map.
+	 * Replaces the list of nodes in the tree.
 	 * Input objects are copied to the underlying list.
 	 * @param nodes the new list of nodes.
 	 */
@@ -201,7 +201,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * Adds a node to this map.
+	 * Adds a node to this tree.
 	 * @param node the node to add.
 	 */
 	public void addNode(XNODBSPNode node)
@@ -210,7 +210,7 @@ public class XGL2BSPTree
 	}
 
 	/**
-	 * @return the amount of nodes in this map.
+	 * @return the amount of nodes in this tree.
 	 */
 	public int getNodeCount()
 	{

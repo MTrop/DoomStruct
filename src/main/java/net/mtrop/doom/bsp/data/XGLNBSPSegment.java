@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-import net.mtrop.doom.object.BinaryObject;
 import net.mtrop.doom.struct.io.SerialReader;
 import net.mtrop.doom.struct.io.SerialWriter;
 import net.mtrop.doom.util.RangeUtils;
@@ -21,7 +20,7 @@ import net.mtrop.doom.util.RangeUtils;
  * @author Matthew Tropiano
  * @since 2.23.0
  */
-public class XGLNBSPSegment implements BinaryObject
+public class XGLNBSPSegment implements XGLSegment
 {
 	/** Byte length of this object. */
 	public static final int LENGTH = 11;
@@ -36,6 +35,9 @@ public class XGLNBSPSegment implements BinaryObject
 	/** If this Seg's direction is flipped. */
 	protected boolean flipDirection;
 
+	/**
+	 * Creates a new XGLNBSPSegment.
+	 */
 	public XGLNBSPSegment()
 	{
 		this.vertexStartIndex = 0;
@@ -44,76 +46,53 @@ public class XGLNBSPSegment implements BinaryObject
 		this.flipDirection = false;
 	}
 	
-	/** 
-	 * @return this Seg's start vertex index reference. 
-	 */
+	@Override
 	public int getVertexStartIndex()
 	{
 		return vertexStartIndex;
 	}
 
-	/** 
-	 * Sets this Seg's start vertex index reference. 
-	 * @param vertexStartIndex the index.
-	 * @throws IllegalArgumentException if the index is out of range (0 to Integer.MAX_VALUE).
-	 */
+	@Override
 	public void setVertexStartIndex(int vertexStartIndex)
 	{
 		RangeUtils.checkRange("Vertex Start Index", 0, Integer.MAX_VALUE, linedefIndex);
 		this.vertexStartIndex = vertexStartIndex;
 	}
 
-	/** 
-	 * @return this Seg's partner segment index reference. 
-	 */
+	@Override
 	public int getPartnerSegmentIndex()
 	{
 		return partnerSegIndex;
 	}
 
-	/** 
-	 * Sets this Seg's partner segment index reference. 
-	 * @param partnerSegIndex the index (unsigned).
-	 * @throws IllegalArgumentException if the index is out of range (0 to Integer.MAX_VALUE).
-	 */
+	@Override
 	public void setPartnerSegmentIndex(int partnerSegIndex)
 	{
 		RangeUtils.checkRange("Partner Segment Index", 0, Integer.MAX_VALUE, linedefIndex);
 		this.partnerSegIndex = partnerSegIndex;
 	}
 
-	/** 
-	 * @return this Seg's linedef index reference. 
-	 */
+	@Override
 	public int getLinedefIndex()
 	{
 		return linedefIndex;
 	}
 
-	/** 
-	 * Sets this Seg's linedef index reference. 
-	 * @param linedefIndex the linedef index (unsigned).
-	 * @throws IllegalArgumentException if the index is out of range (0 to 65535).
-	 */
+	@Override
 	public void setLinedefIndex(int linedefIndex)
 	{
 		RangeUtils.checkShortUnsigned("Linedef index", linedefIndex);
 		this.linedefIndex = linedefIndex;
 	}
 
-	/**
-	 * @return true if this seg's direction is flipped.
-	 */
-	public boolean isDirectionFlipped() 
+	@Override
+	public boolean getDirection() 
 	{
 		return flipDirection;
 	}
 
-	/**
-	 * Check if this seg's direction is flipped.
-	 * @param flipDirection true if so, false if not.
-	 */
-	public void setDirectionFlipped(boolean flipDirection)
+	@Override
+	public void setDirection(boolean flipDirection)
 	{
 		this.flipDirection = flipDirection;
 	}

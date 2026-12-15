@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-import net.mtrop.doom.object.BinaryObject;
 import net.mtrop.doom.struct.io.SerialReader;
 import net.mtrop.doom.struct.io.SerialWriter;
 import net.mtrop.doom.util.RangeUtils;
@@ -21,7 +20,7 @@ import net.mtrop.doom.util.RangeUtils;
  * @author Matthew Tropiano
  * @since 2.23.0
  */
-public class XNODBSPSubsector implements BinaryObject
+public class XNODBSPSubsector implements CommonSubsector
 {
 	/** Byte length of this object. */
 	public static final int LENGTH = 4;

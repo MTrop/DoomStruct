@@ -27,9 +27,9 @@ public class XGL3BSPNode implements BinaryObject
 	/** Byte length of this object. */
 	public static final int LENGTH = 40;
 
-	/** Leaf node value. */
-	public static final int LEAF_NODE_INDEX = 0x80000000;
-	
+	/** Leaf node mask. */
+	public static final int LEAF_NODE_MASK = 0x80000000;
+
 	/** This node's partition line's X-coordinate. */
 	protected int partitionLineX;
 	/** This node's partition line's Y-coordinate. */
@@ -208,7 +208,7 @@ public class XGL3BSPNode implements BinaryObject
 	 */
 	public boolean getRightChildIsLeaf()
 	{
-		return rightSubsectorIndex == LEAF_NODE_INDEX;
+		return (rightSubsectorIndex & LEAF_NODE_MASK) != 0;
 	}
 
 	/** 
@@ -222,11 +222,11 @@ public class XGL3BSPNode implements BinaryObject
 	/** 
 	 * Sets this node's right subsector index. 
 	 * @param val the new right subsector index.
-	 * @throws IllegalArgumentException if the value is outside the range 0 to 2147483647, or isn't {@link BSPNode#LEAF_NODE_INDEX}. 
+	 * @throws IllegalArgumentException if the value is outside the range 0 to 2147483647, or doesn't have a mask bit set.
 	 */
 	public void setRightSubsectorIndex(int val)
 	{
-		if (val == LEAF_NODE_INDEX)
+		if ((val & LEAF_NODE_MASK) != 0)
 			rightSubsectorIndex = val;
 		else
 		{
@@ -248,17 +248,17 @@ public class XGL3BSPNode implements BinaryObject
 	 */
 	public boolean getLeftChildIsLeaf()
 	{
-		return leftSubsectorIndex == LEAF_NODE_INDEX;
+		return (leftSubsectorIndex & LEAF_NODE_MASK) != 0;
 	}
 
 	/** 
 	 * Sets this node's left subsector index. 
 	 * @param val the new left subsector index.
-	 * @throws IllegalArgumentException if the value is outside the range 0 to 2147483647, or isn't {@link DeepBSPNode#LEAF_NODE_INDEX}. 
+	 * @throws IllegalArgumentException if the value is outside the range 0 to 2147483647, or doesn't have a mask bit set. 
 	 */
 	public void setLeftSubsectorIndex(int val)
 	{
-		if (val == LEAF_NODE_INDEX)
+		if ((val & LEAF_NODE_MASK) != 0)
 			leftSubsectorIndex = val;
 		else
 		{

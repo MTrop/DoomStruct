@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-import net.mtrop.doom.object.BinaryObject;
 import net.mtrop.doom.struct.io.SerialReader;
 import net.mtrop.doom.struct.io.SerialWriter;
 import net.mtrop.doom.util.RangeUtils;
@@ -21,7 +20,7 @@ import net.mtrop.doom.util.RangeUtils;
  * @author Matthew Tropiano
  * @since 2.23.0
  */
-public class DeepBSPSubsector implements BinaryObject
+public class DeepBSPSubsector implements BSPSubsector
 {
 	/** Byte length of this object. */
 	public static final int LENGTH = 6;
@@ -40,38 +39,27 @@ public class DeepBSPSubsector implements BinaryObject
 		segStartIndex = 0;
 	}
 	
-	/**
-	 * @return the amount of segments in this subsector.
-	 */
-	public int getSegCount()
+	@Override
+	public int getSegmentCount()
 	{
 		return segCount;
 	}
 
-	/**
-	 * Sets the amount of segments in this subsector.
-	 * @param segCount the amount.
-	 * @throws IllegalArgumentException if the count is above 65535.
-	 */
-	public void setSegCount(int segCount)
+	@Override
+	public void setSegmentCount(int segCount)
 	{
 		RangeUtils.checkShortUnsigned("Seg count", segCount);
 		this.segCount = segCount;
 	}
 
-	/**
-	 * @return the seg start index.
-	 */
-	public int getSegStartIndex() 
+	@Override
+	public int getSegmentStartIndex() 
 	{
 		return segStartIndex;
 	}
 
-	/**
-	 * Sets the segment start index.
-	 * @param segStartIndex the segment start index.
-	 */
-	public void setSegStartIndex(int segStartIndex) 
+	@Override
+	public void setSegmentStartIndex(int segStartIndex) 
 	{
 		this.segStartIndex = segStartIndex;
 	}

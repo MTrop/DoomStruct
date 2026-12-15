@@ -14,6 +14,7 @@ Changed in 2.23.0
 - `Added` Additional `DoomPK3` fetching and scanning methods.
 - `Added` Several BSP Tree and node types.
 - `Added` `BSPUtils` utility class for creating BSP trees and detecting formats.
+- `Changed` BSP Tree overhaul. Some classes will need to migrated for this version.
 - `Changed` Better implementation of `Wad.lastIndexOf()`.
 - `Deprecated` A few methods for naming clarity in `Wad`. 
 - `Deprecated` A few methods for naming clarity in `DoomPK3`. 

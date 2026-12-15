@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-import net.mtrop.doom.object.BinaryObject;
 import net.mtrop.doom.struct.io.SerialReader;
 import net.mtrop.doom.struct.io.SerialWriter;
 import net.mtrop.doom.util.RangeUtils;
@@ -21,14 +20,14 @@ import net.mtrop.doom.util.RangeUtils;
  * @author Matthew Tropiano
  * @since 2.23.0
  */
-public class XNODBSPNode implements BinaryObject
+public class XNODBSPNode implements BSPNode
 {
 	/** Byte length of this object. */
 	public static final int LENGTH = 32;
 
-	/** Leaf node value. */
-	public static final int LEAF_NODE_INDEX = 0x80000000;
-	
+	/** Leaf node mask. */
+	public static final int LEAF_NODE_MASK = 0x80000000;
+
 	/** This node's partition line's X-coordinate. */
 	protected int partitionLineX;
 	/** This node's partition line's Y-coordinate. */
@@ -43,9 +42,9 @@ public class XNODBSPNode implements BinaryObject
 	protected int[] leftRect;
 
 	/** This node's right child index or subsector index. */
-	protected int rightSubsectorIndex;
+	protected int rightNodeIndex;
 	/** This node's left child index or subsector index. */
-	protected int leftSubsectorIndex;
+	protected int leftNodeIndex;
 
 	/**
 	 * Creates a new XNODBSPNode.
@@ -58,94 +57,69 @@ public class XNODBSPNode implements BinaryObject
 		partitionDeltaY = 0;
 		rightRect = new int[4];
 		leftRect = new int[4];
-		rightSubsectorIndex = 0;
-		leftSubsectorIndex = 0;
+		rightNodeIndex = 0;
+		leftNodeIndex = 0;
 	}
 
-	/** @return this node's partition line's X-coordinate. */
+	@Override
 	public int getPartitionLineX()
 	{
 		return partitionLineX;
 	}
 
-	/** 
-	 * Sets this node's partition line's X-coordinate. 
-	 * @param val the new partition line x-coordinate.
-	 * @throws IllegalArgumentException if the value is outside the range -32768 to 32767. 
-	 */
+	@Override
 	public void setPartitionLineX(int val)
 	{
 		RangeUtils.checkShort("Partition Line X", partitionLineX);
 		partitionLineX = val;
 	}
 
-	/** @return this node's partition line's Y-coordinate. */
+	@Override
 	public int getPartitionLineY()
 	{
 		return partitionLineY;
 	}
 
-	/** 
-	 * Sets this node's partition line's Y-coordinate. 
-	 * @param val the new partition line y-coordinate.
-	 * @throws IllegalArgumentException if the value is outside the range -32768 to 32767. 
-	 */
+	@Override
 	public void setPartitionLineY(int val)
 	{
 		RangeUtils.checkShort("Partition Line Y", partitionLineY);
 		partitionLineY = val;
 	}
 
-	/** @return this node's partition line's change in X to the end of the line. */
+	@Override
 	public int getPartitionDeltaX()
 	{
 		return partitionDeltaX;
 	}
 
-	/** 
-	 * Sets this node's partition line's change in X to the end of the line. 
-	 * @param val the new partition line delta X.
-	 * @throws IllegalArgumentException if the value is outside the range -32768 to 32767. 
-	 */
+	@Override
 	public void setPartitionDeltaX(int val)
 	{
 		RangeUtils.checkShort("Partition Delta X", partitionDeltaX);
 		partitionDeltaX = val;
 	}
 
-	/** @return this node's partition line's change in Y to the end of the line. */
+	@Override
 	public int getPartitionDeltaY()
 	{
 		return partitionDeltaY;
 	}
 
-	/** 
-	 * Sets this node's partition line's change in Y to the end of the line. 
-	 * @param val the new partition line delta Y.
-	 * @throws IllegalArgumentException if the value is outside the range -32768 to 32767. 
-	 */
+	@Override
 	public void setPartitionDeltaY(int val)
 	{
 		RangeUtils.checkShort("Partition Delta Y", partitionDeltaY);
 		partitionDeltaY = val;
 	}
 
-	/**
-	 * @return this node's right bounding box coordinates (top, bottom, left, right).
-	 */
+	@Override
 	public int[] getRightRect()
 	{
 		return rightRect;
 	}
 
-	/**
-	 * Sets this node's right bounding box coordinates (top, bottom, left, right).
-	 * @param top the top of the box.
-	 * @param bottom the bottom of the box.
-	 * @param left the left side of the box.
-	 * @param right the right side of the box.
-	 * @throws IllegalArgumentException if any of the values are outside the range -32768 to 32767. 
-	 */
+	@Override
 	public void setRightRect(int top, int bottom, int left, int right)
 	{
 		RangeUtils.checkShort("Right Box Top", rightRect[0]);
@@ -158,22 +132,13 @@ public class XNODBSPNode implements BinaryObject
 		rightRect[3] = right;
 	}
 
-	/**
-	 * @return this node's left bounding box coordinates (top, bottom, left, right).
-	 */
+	@Override
 	public int[] getLeftRect()
 	{
 		return leftRect;
 	}
 
-	/**
-	 * Sets this node's left bounding box coordinates (top, bottom, left, right).
-	 * @param top the top of the box.
-	 * @param bottom the bottom of the box.
-	 * @param left the left side of the box.
-	 * @param right the right side of the box.
-	 * @throws IllegalArgumentException if any of the values are outside the range -32768 to 32767. 
-	 */
+	@Override
 	public void setLeftRect(int top, int bottom, int left, int right)
 	{
 		RangeUtils.checkShort("Left Box Top", leftRect[0]);
@@ -186,67 +151,63 @@ public class XNODBSPNode implements BinaryObject
 		leftRect[3] = right;
 	}
 
-	/** 
-	 * @return true, if this node's right node is a leaf, false if not. 
-	 */
-	public boolean getRightChildIsLeaf()
+	@Override
+	public boolean isRightChildSubsector()
 	{
-		return rightSubsectorIndex == LEAF_NODE_INDEX;
+		return (rightNodeIndex & LEAF_NODE_MASK) != 0;
 	}
 
-	/** 
-	 * @return this node's right subsector index. 
-	 */
+	@Override
+	public int getRightNodeIndex() 
+	{
+		return rightNodeIndex;
+	}
+	
+	@Override
 	public int getRightSubsectorIndex()
 	{
-		return rightSubsectorIndex;
+		return rightNodeIndex & (~LEAF_NODE_MASK);
 	}
 
-	/** 
-	 * Sets this node's right subsector index. 
-	 * @param val the new right subsector index.
-	 * @throws IllegalArgumentException if the value is outside the range 0 to 2147483647, or isn't {@link BSPNode#LEAF_NODE_INDEX}. 
-	 */
-	public void setRightSubsectorIndex(int val)
+	@Override
+	public void setRightNodeIndex(int val)
 	{
-		if (val == LEAF_NODE_INDEX)
-			rightSubsectorIndex = val;
+		if ((val & LEAF_NODE_MASK) != 0)
+			rightNodeIndex = val;
 		else
 		{
-			RangeUtils.checkRange("Right Subsector Index", 0, 0x7fffffff, rightSubsectorIndex);
-			rightSubsectorIndex = val;
+			RangeUtils.checkRange("Right Subsector Index", 0, 0x7fffffff, rightNodeIndex);
+			rightNodeIndex = val;
 		}
 	}
 
-	/** 
-	 * @return this node's left subsector index. 
-	 */
+	@Override
+	public int getLeftNodeIndex() 
+	{
+		return leftNodeIndex;
+	}
+	
+	@Override
 	public int getLeftSubsectorIndex()
 	{
-		return leftSubsectorIndex;
+		return leftNodeIndex & (~LEAF_NODE_MASK);
 	}
 
-	/**
-	 * @return true, if this node's left node is a leaf, false if not.  
-	 */
-	public boolean getLeftChildIsLeaf()
+	@Override
+	public boolean isLeftChildSubsector()
 	{
-		return leftSubsectorIndex == LEAF_NODE_INDEX;
+		return (leftNodeIndex & LEAF_NODE_MASK) != 0;
 	}
 
-	/** 
-	 * Sets this node's left subsector index. 
-	 * @param val the new left subsector index.
-	 * @throws IllegalArgumentException if the value is outside the range 0 to 2147483647, or isn't {@link DeepBSPNode#LEAF_NODE_INDEX}. 
-	 */
-	public void setLeftSubsectorIndex(int val)
+	@Override
+	public void setLeftNodeIndex(int val)
 	{
-		if (val == LEAF_NODE_INDEX)
-			leftSubsectorIndex = val;
+		if ((val & LEAF_NODE_MASK) != 0)
+			leftNodeIndex = val;
 		else
 		{
-			RangeUtils.checkRange("Left Subsector Index", 0, 0x7fffffff, leftSubsectorIndex);
-			leftSubsectorIndex = val;
+			RangeUtils.checkRange("Left Subsector Index", 0, 0x7fffffff, leftNodeIndex);
+			leftNodeIndex = val;
 		}
 	}
 
@@ -262,8 +223,8 @@ public class XNODBSPNode implements BinaryObject
 			rightRect[i] = sr.readShort(in);
 		for (int i = 0; i < 4; i++)
 			leftRect[i] = sr.readShort(in);
-		rightSubsectorIndex = sr.readInt(in);
-		leftSubsectorIndex = sr.readInt(in);
+		rightNodeIndex = sr.readInt(in);
+		leftNodeIndex = sr.readInt(in);
 	}
 
 	@Override
@@ -278,8 +239,8 @@ public class XNODBSPNode implements BinaryObject
 			sw.writeShort(out, (short)rightRect[i]);
 		for (int i = 0; i < 4; i++)
 			sw.writeShort(out, (short)leftRect[i]);
-		sw.writeInt(out, rightSubsectorIndex);
-		sw.writeInt(out, leftSubsectorIndex);
+		sw.writeInt(out, rightNodeIndex);
+		sw.writeInt(out, leftNodeIndex);
 	}
 
 }
