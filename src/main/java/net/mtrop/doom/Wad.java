@@ -1263,7 +1263,6 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param <BO> the result type.
 	 * @param n the index of the entry in the Wad.
 	 * @param type the class type to deserialize into.
-	 * @param objectLength the length of each individual object in bytes.
 	 * @return the data, deserialized.
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
@@ -1283,7 +1282,6 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param <BO> the result type.
 	 * @param entryName the name of the entry to find.
 	 * @param type the class type to deserialize into.
-	 * @param objectLength the length of each individual object in bytes.
 	 * @return the data, deserialized, or null if the entry doesn't exist.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
@@ -1304,7 +1302,6 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param entryName the name of the entry to find.
 	 * @param start the index with which to start the search.
 	 * @param type the class type to deserialize into.
-	 * @param objectLength the length of each individual object in bytes.
 	 * @return the data, deserialized, or null if the entry doesn't exist.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
@@ -1325,7 +1322,6 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param entryName the name of the entry to find.
 	 * @param startEntryName the starting entry (by name) with which to start the search.
 	 * @param type the class type to deserialize into.
-	 * @param objectLength the length of each individual object in bytes.
 	 * @return the data, deserialized, or null if the entry doesn't exist.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
@@ -1344,7 +1340,6 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param <BO> the result type.
 	 * @param entry the entry to use.
 	 * @param type the class type to deserialize into.
-	 * @param objectLength the length of each individual object in bytes.
 	 * @return the data, deserialized.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
