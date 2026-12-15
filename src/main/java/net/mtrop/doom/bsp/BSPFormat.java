@@ -1,6 +1,6 @@
 package net.mtrop.doom.bsp;
 
-import java.nio.charset.StandardCharsets;
+import net.mtrop.doom.util.TextUtils;
 
 /**
  * Enumeration of BSP format types.
@@ -25,7 +25,7 @@ public enum BSPFormat
 		@Override
 		public byte[] getMagicNumberBytes()
 		{
-			return "xNd4\0\0\0\0".getBytes(StandardCharsets.US_ASCII);
+			return "xNd4\0\0\0\0".getBytes(TextUtils.ASCII);
 		}
 	},
 	
@@ -52,7 +52,7 @@ public enum BSPFormat
 	 */
 	public byte[] getMagicNumberBytes()
 	{
-		return name().getBytes(StandardCharsets.US_ASCII);
+		return name().getBytes(TextUtils.ASCII);
 	}
 	
 	/**

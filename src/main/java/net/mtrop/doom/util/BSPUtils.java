@@ -4,7 +4,6 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -408,7 +407,7 @@ public final class BSPUtils
 			}
 			else
 			{
-				String name = new String(sig, StandardCharsets.US_ASCII);
+				String name = new String(sig, TextUtils.ASCII);
 				throw new IOException(name + " NODES descriptor mismatch - not " + name);
 			}
 		}
