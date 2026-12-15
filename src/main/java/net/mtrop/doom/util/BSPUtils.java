@@ -428,9 +428,7 @@ public final class BSPUtils
 	public static XNODBSPTree createXNODBSPTree(Wad wad, int index) throws MapException, IOException
 	{
 		XNodeEntrySet entrySet = getXNodeEntrySet(wad, index);
-		
 		XNODBSPTree out = new XNODBSPTree();
-		
 		InputStream in = null;
 	
 		try {
@@ -526,10 +524,9 @@ public final class BSPUtils
 	public static XGLNBSPTree createXGLNBSPTree(Wad wad, int index) throws MapException, IOException
 	{
 		XNodeEntrySet entrySet = getXNodeEntrySet(wad, index);
-		
 		XGLNBSPTree out = new XGLNBSPTree();
-		
 		InputStream in = null;
+		
 		try {
 			
 			in = pickNodeData(wad, entrySet.znodes != null ? entrySet.znodes : entrySet.ssectors, BSPNODE_XGLN, BSPNODE_ZGLN);
@@ -623,10 +620,9 @@ public final class BSPUtils
 	public static XGL2BSPTree createXGL2BSPTree(Wad wad, int index) throws MapException, IOException
 	{
 		XNodeEntrySet entrySet = getXNodeEntrySet(wad, index);
-		
 		XGL2BSPTree out = new XGL2BSPTree();
-		
 		InputStream in = null;
+		
 		try {
 	
 			in = pickNodeData(wad, entrySet.znodes != null ? entrySet.znodes : entrySet.ssectors, BSPNODE_XGL2, BSPNODE_ZGL2);
@@ -720,10 +716,9 @@ public final class BSPUtils
 	public static XGL3BSPTree createXGL3BSPTree(Wad wad, int index) throws MapException, IOException
 	{
 		XNodeEntrySet entrySet = getXNodeEntrySet(wad, index);
-		
 		XGL3BSPTree out = new XGL3BSPTree();
-		
 		InputStream in = null;
+		
 		try {
 	
 			in = pickNodeData(wad, entrySet.znodes != null ? entrySet.znodes : entrySet.ssectors, BSPNODE_XGL3, BSPNODE_ZGL3);
