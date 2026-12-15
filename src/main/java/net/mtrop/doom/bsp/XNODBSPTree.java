@@ -18,7 +18,7 @@ import net.mtrop.doom.bsp.data.XNODBSPVertex;
 /**
  * XNOD BSP Tree Abstraction.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class XNODBSPTree
 {

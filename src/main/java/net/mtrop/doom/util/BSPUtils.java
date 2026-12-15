@@ -45,7 +45,7 @@ import net.mtrop.doom.struct.io.SerialReader;
 /**
  * BSP utility methods and functions.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public final class BSPUtils
 {

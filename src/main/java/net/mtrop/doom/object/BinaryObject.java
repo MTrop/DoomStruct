@@ -38,7 +38,7 @@ public interface BinaryObject
 	/**
 	 * Gets the consistent byte length of this object, if each instance of this object has the same byte length.
 	 * @return the length of this object in bytes, or -1 if this object's length is variable.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default int getByteLength()
 	{
@@ -50,7 +50,7 @@ public interface BinaryObject
 	 * @param boClass the class for a BinaryObject.
 	 * @param <BO> the BinaryObject subtype.
 	 * @return the length of this object in bytes, or -1 if this object's length is variable.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	static <BO extends BinaryObject> int getByteLengthFromClass(Class<BO> boClass)
 	{
@@ -170,7 +170,7 @@ public interface BinaryObject
 	 * @param <BO> the BinaryObject type.
 	 * @param data the objects to convert.
 	 * @return the data bytes.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	static <BO extends BinaryObject> byte[] toBytes(Iterable<BO> data)
 	{
@@ -301,7 +301,7 @@ public interface BinaryObject
 	 * @throws IllegalArgumentException if derived count is less than 0.
 	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
 	 * @see #getByteLength()
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	static <BO extends BinaryObject> BO[] createArray(Class<BO> boClass, byte[] b) throws IOException
 	{
@@ -317,7 +317,7 @@ public interface BinaryObject
 	 * @return an array of length <code>count</code> of the created objects.
 	 * @throws IllegalArgumentException if count is less than 0.
 	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	static <BO extends BinaryObject> BO[] createArray(Class<BO> boClass, byte[] b, int count) throws IOException
 	{
@@ -335,7 +335,7 @@ public interface BinaryObject
 	 * @throws IllegalArgumentException if derived length is less than 0.
 	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
 	 * @see #getByteLength()
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	static <BO extends BinaryObject> Scanner<BO> scanner(Class<BO> boClass, InputStream in) throws IOException
 	{
@@ -373,7 +373,7 @@ public interface BinaryObject
 	 * @throws IllegalArgumentException if derived length is less than 0.
 	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
 	 * @see #getByteLength()
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	static <BO extends BinaryObject> InlineScanner<BO> inlineScanner(Class<BO> boClass, InputStream in) throws IOException
 	{

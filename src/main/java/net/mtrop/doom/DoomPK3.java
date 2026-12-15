@@ -346,7 +346,7 @@ public class DoomPK3 extends ZipFile
 	 * @throws IllegalStateException if the zip file has been closed 
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	public <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type) throws IOException
 	{
@@ -367,7 +367,7 @@ public class DoomPK3 extends ZipFile
 	 * @throws IllegalStateException if the zip file has been closed 
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	public <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type, int objectLength) throws IOException
 	{
@@ -517,7 +517,7 @@ public class DoomPK3 extends ZipFile
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ZipException if a ZIP format error has occurred
 	 * @throws IllegalStateException if the zip file has been closed 
-	 * @since [NOw] 
+	 * @since 2.23.0 
 	 */
 	public <BO extends BinaryObject> Scanner<BO> getScanner(String entryName, Class<BO> type) throws IOException
 	{
@@ -563,7 +563,7 @@ public class DoomPK3 extends ZipFile
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ZipException if a ZIP format error has occurred
 	 * @throws IllegalStateException if the zip file has been closed
-	 * @since [NOW] 
+	 * @since 2.23.0 
 	 */
 	public <BO extends BinaryObject> BinaryObject.InlineScanner<BO> getInlineScanner(String entryName, Class<BO> type) throws IOException
 	{

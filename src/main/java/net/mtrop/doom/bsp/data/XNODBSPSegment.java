@@ -19,7 +19,7 @@ import net.mtrop.doom.util.RangeUtils;
 /**
  * A single segment for the XNOD BSP format.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class XNODBSPSegment implements BinaryObject
 {

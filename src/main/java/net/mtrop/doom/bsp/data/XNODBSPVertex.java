@@ -19,7 +19,7 @@ import net.mtrop.doom.struct.utils.FixedPoint;
 /**
  * A single extended vertex for XNOD node format.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class XNODBSPVertex implements BinaryObject
 {

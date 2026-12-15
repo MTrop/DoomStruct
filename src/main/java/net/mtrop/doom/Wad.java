@@ -1077,7 +1077,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(int n, Class<BO> type) throws IOException
 	{
@@ -1096,7 +1096,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type) throws IOException
 	{
@@ -1116,7 +1116,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, int start, Class<BO> type) throws IOException
 	{
@@ -1136,7 +1136,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, String startEntryName, Class<BO> type) throws IOException
 	{
@@ -1154,7 +1154,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(WadEntry entry, Class<BO> type) throws IOException
 	{
@@ -1172,7 +1172,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(int n, Class<BO> type, int objectLength) throws IOException
 	{
@@ -1191,7 +1191,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, Class<BO> type, int objectLength) throws IOException
 	{
@@ -1211,7 +1211,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, int start, Class<BO> type, int objectLength) throws IOException
 	{
@@ -1231,7 +1231,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(String entryName, String startEntryName, Class<BO> type, int objectLength) throws IOException
 	{
@@ -1249,7 +1249,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BO[] getDataAsArray(WadEntry entry, Class<BO> type, int objectLength) throws IOException
 	{
@@ -1267,7 +1267,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> List<BO> getDataAsList(int n, Class<BO> type) throws IOException
 	{
@@ -1286,7 +1286,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, Class<BO> type) throws IOException
 	{
@@ -1306,7 +1306,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, int start, Class<BO> type) throws IOException
 	{
@@ -1326,7 +1326,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> List<BO> getDataAsList(String entryName, String startEntryName, Class<BO> type) throws IOException
 	{
@@ -1344,7 +1344,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
 	 * @see BinaryObject#createArray(Class, byte[])
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> List<BO> getDataAsList(WadEntry entry, Class<BO> type) throws IOException
 	{
@@ -1454,7 +1454,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return a scanner for the data.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(int n, Class<BO> type) throws IOException
 	{
@@ -1473,7 +1473,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param type the class type to deserialize into.
 	 * @return a scanner for the data, or null if the entry can't be found.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(String entryName, Class<BO> type) throws IOException
 	{
@@ -1494,7 +1494,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param type the class type to deserialize into.
 	 * @return a scanner for the data, or null if the entry can't be found.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(String entryName, int start, Class<BO> type) throws IOException
 	{
@@ -1515,7 +1515,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @param type the class type to deserialize into.
 	 * @return a scanner for the data, or null if the entry can't be found.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(String entryName, String startEntryName, Class<BO> type) throws IOException
 	{
@@ -1535,7 +1535,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return a scanner for the data.
 	 * @throws IOException if the data couldn't be retrieved or the entry's offsets breach the file extents.
 	 * @throws NullPointerException if <code>entry</code> is <code>null</code>.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> BinaryObject.Scanner<BO> getScanner(WadEntry entry, Class<BO> type) throws IOException
 	{
@@ -2334,7 +2334,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IllegalArgumentException if the provided name is not a valid name.
 	 * @throws IOException if the data cannot be written.
 	 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> WadEntry addDataCollection(String entryName, Iterable<BO> data) throws IOException
 	{
@@ -2495,7 +2495,7 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IndexOutOfBoundsException if the provided index &lt; 0 or &gt; <code>getEntryCount()</code>.
 	 * @throws IOException if the data cannot be written.
 	 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
-	 * @since [NOW]
+	 * @since 2.23.0
 	 */
 	default <BO extends BinaryObject> WadEntry addDataCollectionAt(int index, String entryName, Iterable<BO> data) throws IOException
 	{

@@ -20,7 +20,7 @@ import net.mtrop.doom.util.RangeUtils;
 /**
  * A single node for the XNOD BSP format.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class XGL3BSPNode implements BinaryObject
 {

@@ -19,7 +19,7 @@ import net.mtrop.doom.util.RangeUtils;
 /**
  * The DeepBSP v4 Subsector type.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class DeepBSPSubsector implements BinaryObject
 {

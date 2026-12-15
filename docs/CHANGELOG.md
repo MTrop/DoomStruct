@@ -3,8 +3,8 @@ Doom Struct (C) 2015-2026
 by Matt Tropiano et al. (see AUTHORS.txt)
 
 
-Changed in [NOW]
-----------------
+Changed in 2.23.0
+-----------------
 
 - `Added` BinaryObject.getByteLength() for per-object method consistency across BinaryObjects.
 - `Added` BinaryObject methods for auto-counting created objects (and scanning).

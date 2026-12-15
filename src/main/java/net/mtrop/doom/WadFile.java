@@ -771,7 +771,7 @@ public class WadFile implements Wad, AutoCloseable
 		 * @throws IllegalArgumentException if the provided name is not a valid name.
 		 * @throws IOException if the data cannot be written.
 		 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
-		 * @since [NOW]
+		 * @since 2.23.0
 		 */
 		public <BO extends BinaryObject> WadEntry addDataCollection(String entryName, Iterable<BO> data) throws IOException
 		{
@@ -925,7 +925,7 @@ public class WadFile implements Wad, AutoCloseable
 		 * @throws IndexOutOfBoundsException if the provided index &lt; 0 or &gt; <code>getEntryCount()</code>.
 		 * @throws IOException if the data cannot be written.
 		 * @throws NullPointerException if <code>entryName</code> or <code>data</code> is <code>null</code>.
-		 * @since [NOW]
+		 * @since 2.23.0
 		 */
 		public <BO extends BinaryObject> WadEntry addDataCollectionAt(int index, String entryName, Iterable<BO> data) throws IOException
 		{

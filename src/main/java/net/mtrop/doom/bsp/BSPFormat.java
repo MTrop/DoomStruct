@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * Enumeration of BSP format types.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public enum BSPFormat 
 {

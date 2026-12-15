@@ -19,7 +19,7 @@ import net.mtrop.doom.util.RangeUtils;
 /**
  * This contains the DeepBSP tree information for a single 32-byte node in the tree.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class DeepBSPNode implements BinaryObject
 {

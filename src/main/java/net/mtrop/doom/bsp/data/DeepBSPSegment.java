@@ -19,7 +19,7 @@ import net.mtrop.doom.util.RangeUtils;
 /**
  * A single DeepBSP v4 Segment.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class DeepBSPSegment implements BinaryObject 
 {

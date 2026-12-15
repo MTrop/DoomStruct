@@ -19,7 +19,7 @@ import net.mtrop.doom.util.RangeUtils;
 /**
  * A single segment for the XGLN BSP format.
  * @author Matthew Tropiano
- * @since [NOW]
+ * @since 2.23.0
  */
 public class XGL2BSPSegment implements BinaryObject
 {
