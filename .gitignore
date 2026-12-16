@@ -13,3 +13,4 @@ build.properties
 Thumbs.db
 desktop.ini
 .README.md.html
+*.cmd
