@@ -318,12 +318,11 @@ public interface Wad extends Iterable<WadEntry>
 	 */
 	default int lastIndexOf(String entryName)
 	{
-		int out = -1;
 		int s = getEntryCount();
 		for (int i = s - 1; i >= 0; i--)
 			if (getEntry(i).getName().equalsIgnoreCase(entryName))
-				out = i;
-		return out;
+				return i;
+		return -1;
 	}
 	
 	/**
@@ -1952,8 +1951,158 @@ public interface Wad extends Iterable<WadEntry>
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
 	 * @since 2.1.0
+	 * @deprecated Use {@link #transformDataStream(int, Class, int, net.mtrop.doom.object.BinaryObject.Transformer)}
 	 */
 	default <BO extends BinaryObject> void transformData(int n, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		transformDataStream(n, type, objectLength, transformer);
+	}
+
+	/**
+	 * Retrieves the deserialized data of a particular entry as a deserialized lump of multiple objects, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * @param <BO> the data type.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each object in the entry in bytes.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @return true if the entry was found and the transformer function was called at least once, false otherwise.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.1.0
+	 * @deprecated Use {@link #transformDataStream(String, Class, int, net.mtrop.doom.object.BinaryObject.Transformer)}
+	 */
+	default <BO extends BinaryObject> boolean transformData(String entryName, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		return transformDataStream(entryName, type, objectLength, transformer);
+	}
+
+	/**
+	 * Retrieves the deserialized data of a particular entry as a deserialized lump of multiple objects, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * @param <BO> the data type.
+	 * @param entryName the name of the entry to find.
+	 * @param start the index with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each object in the entry in bytes.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @return true if the entry was found and the transformer, false
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.1.0
+	 * @deprecated Use {@link #transformDataStream(String, int, Class, int, net.mtrop.doom.object.BinaryObject.Transformer)}
+	 */
+	default <BO extends BinaryObject> boolean transformData(String entryName, int start, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		return transformDataStream(entryName, start, type, objectLength, transformer);
+	}
+
+	/**
+	 * Retrieves the deserialized data of a particular entry as a deserialized lump of multiple objects, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * @param <BO> the data type.
+	 * @param entryName the name of the entry to find.
+	 * @param startEntryName the starting entry (by name) with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each object in the entry in bytes.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @return true if the entry was found and the transformer, false
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.1.0
+	 * @deprecated Use {@link #transformDataStream(String, String, Class, int, net.mtrop.doom.object.BinaryObject.Transformer)}
+	 */
+	default <BO extends BinaryObject> boolean transformData(String entryName, String startEntryName, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		return transformDataStream(entryName, startEntryName, type, objectLength, transformer);
+	}
+
+	/**
+	 * Retrieves the data of a particular entry index as a deserialized lump of multiple objects, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * The object's length in bytes is taken from the class descriptor.
+	 * @param <BO> the data type.
+	 * @param n the index of the entry in the Wad.
+	 * @param type the class type to deserialize into.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.23.0
+	 */
+	default <BO extends BinaryObject> void transformDataStream(int n, Class<BO> type, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		transformDataStream(n, type, BinaryObject.getByteLengthFromClass(type), transformer);
+	}
+
+	/**
+	 * Retrieves the deserialized data of a particular entry, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * The object's length in bytes is taken from the class descriptor.
+	 * @param <BO> the data type.
+	 * @param entryName the name of the entry to find.
+	 * @param type the class type to deserialize into.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @return true if the entry was found and the transformer function was called at least once, false otherwise.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.23.0
+	 */
+	default <BO extends BinaryObject> boolean transformDataStream(String entryName, Class<BO> type, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		return transformDataStream(entryName, type, BinaryObject.getByteLengthFromClass(type), transformer);
+	}
+
+	/**
+	 * Retrieves the deserialized data of a particular entry, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * The object's length in bytes is taken from the class descriptor.
+	 * @param <BO> the data type.
+	 * @param entryName the name of the entry to find.
+	 * @param start the index with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @return true if the entry was found and the transformer function was called at least once, false otherwise.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.23.0
+	 */
+	default <BO extends BinaryObject> boolean transformDataStream(String entryName, int start, Class<BO> type, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		return transformDataStream(entryName, start, type, BinaryObject.getByteLengthFromClass(type), transformer);
+	}
+
+	/**
+	 * Retrieves the deserialized data of a particular entry, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * The object's length in bytes is taken from the class descriptor.
+	 * @param <BO> the data type.
+	 * @param entryName the name of the entry to find.
+	 * @param startEntryName the starting entry (by name) with which to start the search.
+	 * @param type the class type to deserialize into.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @return true if the entry was found and the transformer function was called at least once, false otherwise.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.23.0
+	 */
+	default <BO extends BinaryObject> boolean transformDataStream(String entryName, String startEntryName, Class<BO> type, BinaryObject.Transformer<BO> transformer) throws IOException
+	{
+		return transformDataStream(entryName, startEntryName, type, BinaryObject.getByteLengthFromClass(type), transformer);
+	}
+
+	/**
+	 * Retrieves the data of a particular entry index as a deserialized lump of multiple objects, 
+	 * optionally transforms it, then writes it back to the Wad.
+	 * @param <BO> the data type.
+	 * @param n the index of the entry in the Wad.
+	 * @param type the class type to deserialize into.
+	 * @param objectLength the length of each object in the entry in bytes.
+	 * @param transformer the transformer function to use - called on each object read.
+	 * @throws IOException if the data couldn't be retrieved.
+	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
+	 * @since 2.23.0
+	 */
+	default <BO extends BinaryObject> void transformDataStream(int n, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
 	{
 		ByteArrayOutputStream bos = new ByteArrayOutputStream();
 		BinaryObject.InlineScanner<BO> scanner = getInlineScanner(n, type, objectLength);
@@ -1978,14 +2127,14 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return true if the entry was found and the transformer function was called at least once, false otherwise.
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
-	 * @since 2.1.0
+	 * @since 2.23.0
 	 */
-	default <BO extends BinaryObject> boolean transformData(String entryName, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
+	default <BO extends BinaryObject> boolean transformDataStream(String entryName, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
 	{
 		int index = indexOf(entryName);
 		if (index >= 0)
 		{
-			transformData(index, type, objectLength, transformer);
+			transformDataStream(index, type, objectLength, transformer);
 			return true;
 		}
 		else
@@ -2004,14 +2153,14 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return true if the entry was found and the transformer, false
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
-	 * @since 2.1.0
+	 * @since 2.23.0
 	 */
-	default <BO extends BinaryObject> boolean transformData(String entryName, int start, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
+	default <BO extends BinaryObject> boolean transformDataStream(String entryName, int start, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
 	{
 		int index = indexOf(entryName, start);
 		if (index >= 0)
 		{
-			transformData(index, type, objectLength, transformer);
+			transformDataStream(index, type, objectLength, transformer);
 			return true;
 		}
 		else
@@ -2030,14 +2179,14 @@ public interface Wad extends Iterable<WadEntry>
 	 * @return true if the entry was found and the transformer, false
 	 * @throws IOException if the data couldn't be retrieved.
 	 * @throws ArrayIndexOutOfBoundsException if n &lt; 0 or &gt;= size.
-	 * @since 2.1.0
+	 * @since 2.23.0
 	 */
-	default <BO extends BinaryObject> boolean transformData(String entryName, String startEntryName, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
+	default <BO extends BinaryObject> boolean transformDataStream(String entryName, String startEntryName, Class<BO> type, int objectLength, BinaryObject.Transformer<BO> transformer) throws IOException
 	{
 		int index = indexOf(entryName, startEntryName);
 		if (index >= 0)
 		{
-			transformData(index, type, objectLength, transformer);
+			transformDataStream(index, type, objectLength, transformer);
 			return true;
 		}
 		else

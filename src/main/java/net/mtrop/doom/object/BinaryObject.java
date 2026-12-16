@@ -411,7 +411,7 @@ public interface BinaryObject
 		/**
 		 * Transforms the provided object. 
 		 * The provided object reference may not be distinct each call.
-		 * Do not save the reference passed to this function anywhere.
+		 * Do not save the reference passed to this function anywhere, as its contents will be overwritten.
 		 * @param object the object to transform.
 		 * @param index the sequence index of the object. 
 		 */
