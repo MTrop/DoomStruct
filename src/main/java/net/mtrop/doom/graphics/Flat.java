@@ -20,7 +20,7 @@ import net.mtrop.doom.util.RangeUtils;
  * <p>
  * Normally, flats are the floor/ceiling textures in the Doom engine that are
  * a set size (64x64) and thus have no need for header information, but fullscreen
- * pictures like Doom's TITLEPIC are also a straight mapping of pixels with assumed
+ * pictures like Heretic's TITLE and CREDIT screens are also a straight mapping of pixels with assumed
  * dimensions (in this case, 320x200). This class can read both, and its dimensions can
  * be arbitrarily set by the programmer regardless of the amount of data inside.
  * <p>
