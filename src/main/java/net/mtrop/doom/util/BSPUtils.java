@@ -296,8 +296,8 @@ public final class BSPUtils
 			out.setNodes(Arrays.asList(BinaryObject.read(DeepBSPNode.class, in, (nodes.getSize() - BSPNODE_DEEP.length) / DeepBSPNode.LENGTH)));
 		}
 		
-		out.setSegments(wad.getDataAsList(segs, DeepBSPSegment.class, DeepBSPSegment.LENGTH));
-		out.setSubsectors(wad.getDataAsList(ssectors, DeepBSPSubsector.class, DeepBSPSubsector.LENGTH));
+		out.setSegments(wad.getDataAsList(segs, DeepBSPSegment.class));
+		out.setSubsectors(wad.getDataAsList(ssectors, DeepBSPSubsector.class));
 	
 		return out;
 	}
