@@ -110,8 +110,8 @@ Open `DOOM2.WAD` and fetch all sectors in `MAP29` with the `BLOOD1` floor textur
 
 ```java
 WadFile wad = new WadFile("doom2.wad");
-Set<DoomSector> set = wad.getDataAsList("sectors", "map29", DoomSector.class, DoomSector.LENGTH).stream()
-	.filter((sector) -> sector.getFloorTexture().equals("BLOOD1"))
+Set<DoomSector> set = wad.getDataAsList("sectors", "map29", DoomSector.class).stream()
+	.filter((sector) -> sector.getTextureFloor().equals("BLOOD1"))
 	.collect(Collectors.toSet());
 wad.close();
 ```
@@ -120,7 +120,7 @@ Open `DOOM.WAD` and fetch all things in `E1M1` that appear in multiplayer.
 
 ```java
 WadFile wad = new WadFile("doom.wad");
-Set<DoomThing> set = wad.getDataAsList("things", "e1m1", DoomThing.class, DoomThing.LENGTH).stream()
+Set<DoomThing> set = wad.getDataAsList("things", "e1m1", DoomThing.class).stream()
 	.filter((thing) -> thing.isFlagSet(DoomThingFlags.NOT_SINGLEPLAYER))
 	.collect(Collectors.toSet());
 wad.close();
@@ -130,7 +130,7 @@ Open `HEXEN.WAD` and fetch all things in `MAP01` that have a special.
 
 ```java
 WadFile wad = new WadFile("hexen.wad");
-Set<HexenThing> set = wad.getDataAsList("things", "map01", HexenThing.class, HexenThing.LENGTH).stream()
+Set<HexenThing> set = wad.getDataAsList("things", "map01", HexenThing.class).stream()
 	.filter((thing) -> thing.getSpecial() > 0)
 	.collect(Collectors.toSet());
 wad.close();
@@ -151,7 +151,7 @@ Open `SQUARE1.PK3`, fetch `maps/E1A1.WAD` and read it into a UDMF Map.
 ```java
 DoomPK3 pk3 = new DoomPK3("square1.pk3");
 WadBuffer wad = pk3.getDataAsWadBuffer("maps/e1a1.wad");
-UDMFMap map = wad.getTextDataAs("textmap", Charset.forName("UTF-8"), UDMFMap.class);
+UDMFMap map = MapUtils.createUDMFMap(wad, "e1a1");
 pk3.close();
 ```
 
@@ -213,7 +213,7 @@ WadFile wad = new WadFile("doom.wad");
 for (int headerIndex : MapUtils.getAllMapIndices(wad)) {
 	String headerName = wad.getEntry(headerIndex).getName();
 	WadBuffer.extract(wad, MapUtils.getMapEntries(wad, headerName))
-			.writeToFile(new File(headerName + ".wad"));
+		.writeToFile(new File(headerName + ".wad"));
 }
 wad.close();
 ```
@@ -223,7 +223,7 @@ Open `DOOM2.WAD`, extract `MAP01` from it into a file called `MAP01.WAD`, and re
 ```java
 WadFile wad = new WadFile("doom2.wad");
 WadFile temp = WadFile.extract(new File("MAP01.WAD"), wad, MapUtils.getMapEntries(wad, "MAP01"));
-temp.transformData("sidedefs", DoomSidedef.class, DoomSidedef.LENGTH, (sidedef, n) -> {
+temp.transformDataStream("sidedefs", DoomSidedef.class, (sidedef, n) -> {
 	if (sidedef.getTextureMiddle().startsWith("TEKGREN"))
 		sidedef.setTextureMiddle("FIREBLU1");
 });
@@ -252,8 +252,8 @@ DoomTextureList tout = new DoomTextureList();
 textureSet.export(pout, tout);
 
 WadFile newwad = WadFile.createWadFile("new.wad");
-newwad.addData("PNAMES", pout.toBytes());
-newwad.addData("TEXTURE1", tout.toBytes());
+newwad.addData("PNAMES", pout);
+newwad.addData("TEXTURE1", tout);
 newwad.close();
 ```
 
