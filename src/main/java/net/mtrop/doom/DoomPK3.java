@@ -316,25 +316,6 @@ public class DoomPK3 extends ZipFile
 
 	/**
 	 * Retrieves the data for a particular entry as a deserialized lump of multiple objects.
-	 * <p>The name is case-insensitive.
-	 * @param <BO> a type that extends BinaryObject.
-	 * @param entryName the name of the entry to find.
-	 * @param type the class type to deserialize into.
-	 * @param objectLength the length of each individual object in bytes.
-	 * @return the data, deserialized, or null if the entry doesn't exist.
-	 * @throws IOException if the data couldn't be retrieved.
-	 * @throws ZipException if a ZIP format error has occurred
-	 * @throws IllegalStateException if the zip file has been closed 
-	 * @throws NullPointerException if <code>entryName</code> is <code>null</code>.
-	 * @deprecated Use {@link #getDataAsArray(String, Class, int)} instead.
-	 */
-	public <BO extends BinaryObject> BO[] getDataAs(String entryName, Class<BO> type, int objectLength) throws IOException
-	{
-		return getDataAsArray(entryName, type, objectLength);
-	}
-
-	/**
-	 * Retrieves the data for a particular entry as a deserialized lump of multiple objects.
 	 * This will use the object's consistent byte length to derive the count.
 	 * <p>The name is case-insensitive.
 	 * @param <BO> a type that extends BinaryObject.

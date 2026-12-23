@@ -276,22 +276,6 @@ public interface BinaryObject
 	}
 
 	/**
-	 * Creates an amount of objects of a specific class from a serialized byte array.
-	 * @param <BO> the object type, a subtype of {@link BinaryObject}.
-	 * @param boClass the class to create.
-	 * @param b the array of bytes.
-	 * @param count the (maximum) amount of objects to read. 
-	 * @return an array of length <code>count</code> of the created objects.
-	 * @throws IllegalArgumentException if count is less than 0.
-	 * @throws IOException if an error occurs during the read - most commonly "not enough bytes".
-	 * @deprecated Use {@link #createArray(Class, byte[], int)} instead.
-	 */
-	static <BO extends BinaryObject> BO[] create(Class<BO> boClass, byte[] b, int count) throws IOException
-	{
-		return read(boClass, new ByteArrayInputStream(b), count);
-	}
-
-	/**
 	 * Creates an array of objects of a specific class from a serialized byte array.
 	 * This will use the object's consistent byte length to derive the count (<code> b.length / getByteLengthFromClass(boClass)</code>).
 	 * @param <BO> the object type, a subtype of {@link BinaryObject}.

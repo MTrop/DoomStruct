@@ -15,7 +15,6 @@ import java.util.Set;
 
 import net.mtrop.doom.Wad;
 import net.mtrop.doom.WadEntry;
-import net.mtrop.doom.bsp.DoomBSPTree;
 import net.mtrop.doom.exception.MapException;
 import net.mtrop.doom.map.DoomMap;
 import net.mtrop.doom.map.HexenMap;
@@ -323,26 +322,6 @@ public final class MapUtils
 		return createUDMFMap(wad, index);
 	}
 
-	/**
-	 * Creates a {@link DoomBSPTree} from a starting map entry in a {@link Wad}.
-	 * If there is more than one header in the WAD that matches the provided header, the last one is found.
-	 * @param wad the WAD to read from.
-	 * @param headerName the map header name to search for.
-	 * @return a BSPTree with all objects set.
-	 * @throws MapException if map information is incomplete, or can't be found.
-	 * @throws IOException if the WAD can't be read from.
-	 * @throws UnsupportedOperationException if attempting to read from a {@link Wad} type that does not contain data.
-	 * @deprecated Use {@link BSPUtils#createDoomBSPTree(Wad, String)} instead.
-	 */
-	public static DoomBSPTree createBSPTree(Wad wad, String headerName) throws MapException, IOException
-	{
-		int index = wad.lastIndexOf(headerName);
-		if (index < 0)
-			throw new MapException("Cannot find map by header name "+headerName);
-		
-		return BSPUtils.createDoomBSPTree(wad, index);
-	}
-	
 	/**
 	 * Returns all of the indices of every map in the wad.
 	 * This algorithm scans for map entry names. If it finds one, the previous entry is the probably the header.
