@@ -63,6 +63,7 @@ extent.
   formats. This includes textures, patches, lines, vertices, things, sectors,
   nodes, palettes, colormaps, text, PNG data, music data, sound data, flats, blockmaps,
   reject, and even ENDOOM-type VGA lumps.
+* Supports several BSP node types.
 * Supports PNGs with offset data (grAb).
 * Reads/edits Boom-engine data lumps like ANIMATED and SWITCHES. 
 * Contains a utility class for converting Doom graphics to standard Java
@@ -75,10 +76,8 @@ extent.
 ### In the Future...
 
 * Reading/converting PC Speaker effects.
-* Supporting additional BSP node types.
 * Stuff for drawing maps more easily (graphic-wise).
 * Better ENDOOM rendering options.
-* Turning this project into a Maven Repository Compatible one (currently it's Ant-compatible; it gets the job done).
 * Better Unit tests (or automatable ones).
 
 ### Library
