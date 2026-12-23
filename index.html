@@ -138,6 +138,7 @@
 							This includes textures, patches, lines, vertices, things, sectors, nodes, palettes, colormaps,
 							text, PNG data, music data, sound data, flats, blockmaps, reject, and even ENDOOM-type VGA lumps.
 						</li>
+						<li>Supports several BSP tree types.</li>
 						<li>Supports PNGs with offset data (grAb).</li>
 						<li>Reads/edits Boom-engine data lumps like ANIMATED and SWITCHES.</li>
 						<li>Contains a utility class for converting Doom graphics to standard Java graphics structures, and vice-versa.</li>
@@ -167,15 +168,15 @@ wad.close();
 
 				<p>Open <strong>DOOM2.WAD</strong> and fetch all sectors in <strong>MAP29</strong> with the <strong>BLOOD1</strong> floor texture.</p>
 <pre><code data-language="java">WadFile wad = new WadFile("doom2.wad");
-Set&lt;DoomSector> set = wad.getDataAsList("sectors", "map29", DoomSector.class, DoomSector.LENGTH).stream()
-    .filter((sector) -> sector.getFloorTexture().equals("BLOOD1"))
+Set&lt;DoomSector> set = wad.getDataAsList("sectors", "map29", DoomSector.class).stream()
+    .filter((sector) -> sector.getTextureFloor().equals("BLOOD1"))
     .collect(Collectors.toSet());
 wad.close();
 </code></pre>
 
 				<p>Open <strong>DOOM.WAD</strong> and fetch all things in <strong>E1M1</strong> that appear in multiplayer.</p>
 <pre><code data-language="java">WadFile wad = new WadFile("doom.wad");
-Set&lt;DoomThing> set = wad.getDataAsList("things", "e1m1", DoomThing.class, DoomThing.LENGTH).stream()
+Set&lt;DoomThing> set = wad.getDataAsList("things", "e1m1", DoomThing.class).stream()
     .filter((thing) -> thing.isFlagSet(DoomThingFlags.NOT_SINGLEPLAYER))
     .collect(Collectors.toSet());
 wad.close();
@@ -183,7 +184,7 @@ wad.close();
 
 				<p>Open <strong>HEXEN.WAD</strong> and fetch all things in <strong>MAP01</strong> that have a special.</p>
 <pre><code data-language="java">WadFile wad = new WadFile("hexen.wad");
-Set&lt;HexenThing> set = wad.getDataAsList("things", "map01", HexenThing.class, HexenThing.LENGTH).stream()
+Set&lt;HexenThing> set = wad.getDataAsList("things", "map01", HexenThing.class).stream()
     .filter((thing) -> thing.getSpecial() > 0)
     .collect(Collectors.toSet());
 wad.close();
@@ -200,7 +201,7 @@ wad.close();
 				<p>Open <strong>SQUARE1.PK3</strong>, fetch <strong>maps/E1A1.WAD</strong> and read it into a UDMF Map.</p>
 <pre><code data-language="java">DoomPK3 pk3 = new DoomPK3("square1.pk3");
 WadBuffer wad = pk3.getDataAsWadBuffer("maps/e1a1.wad");
-UDMFMap map = wad.getTextDataAs("textmap", Charset.forName("UTF-8"), UDMFMap.class);
+UDMFMap map = MapUtils.createUDMFMap(wad, "e1a1");
 pk3.close();
 </code></pre>
 
@@ -244,6 +245,17 @@ for (WadEntry entry : wad) {
         SoundUtils.writeSoundToFile(sound, AudioFileFormat.Type.WAVE, new File(entry.getName() + ".wav"));
     }
 }
+wad.close();
+</code></pre>
+
+				<p>Open <strong>DOOM2.WAD</strong>, extract <strong>MAP01</strong> from it into a file called <strong>MAP01.WAD</strong>, and replace any wall texture that starts with <strong>TEKGREN</strong> to <strong>FIREBLU1</strong>.</p>
+<pre><code data-language="java">WadFile wad = new WadFile("doom2.wad");
+WadFile temp = WadFile.extract(new File("MAP01.WAD"), wad, MapUtils.getMapEntries(wad, "MAP01"));
+temp.transformDataStream("sidedefs", DoomSidedef.class, (sidedef, n) -> {
+    if (sidedef.getTextureMiddle().startsWith("TEKGREN"))
+        sidedef.setTextureMiddle("FIREBLU1");
+});
+temp.close();
 wad.close();
 </code></pre>
 
